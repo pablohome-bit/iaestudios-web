@@ -35,7 +35,7 @@
 
   QUÉ EDITAR ANTES DE PUBLICAR
     1. CONFIG (al final del archivo): WhatsApp, email.
-    2. TALLERES: fechas y lugares son DATOS DE EJEMPLO.
+    2. TALLERES: añadir solo talleres confirmados (vacío = "avísame").
     3. Testimonios: son EJEMPLOS; sustituir por reales con permiso firmado.
     4. Precios: orientativos, sin validar con clientes.
   ============================================================
@@ -573,7 +573,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
           <button class="select-btn" id="townBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="townPop">
             <span id="townLabel">Elige tu pueblo</span><span data-icon="chevron"></span>
           </button>
-          <div class="taller-out none" id="tallerOut" aria-live="polite"><small>Elige tu pueblo y te decimos cuándo es el próximo taller.</small></div>
+          <div class="taller-out none" id="tallerOut" aria-live="polite"><small>Elige tu pueblo y te avisamos cuando haya taller.</small></div>
         </div>
       </article>
 
@@ -822,7 +822,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
       <div>
         <a href="#top" class="logo"><svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="6" stroke="#FAF6F1" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="#D4432C"/></svg><span>IAestudios<em>.es</em></span></a>
         <p class="claim">IA con los pies en La Vera.</p>
-        <div class="status"><span class="pulse" aria-hidden="true"></span><span id="statusText">Plazas abiertas para los talleres de invierno</span></div>
+        <div class="status"><span class="pulse" aria-hidden="true"></span><span id="statusText">Preparando los primeros talleres · apúntate y te avisamos</span></div>
       </div>
       <nav aria-label="Pie de página">
         <a href="#talleres">Talleres</a>
@@ -916,11 +916,9 @@ const CONFIG = {
   email: "hola@iaestudios.es",       // Comprobar que el buzón existe
 };
 
-/* Talleres: DATOS DE EJEMPLO. Cambiar fechas y lugares reales. */
+/* Talleres confirmados. Vacío = ninguno confirmado: la web ofrece "avísame".
+   Formato: "Jaraíz de la Vera": { fecha: "Jueves 14 de enero, 18:00", lugar: "Casa de Cultura" }, */
 const TALLERES = {
-  "Jaraíz de la Vera":     { fecha: "Jueves 14 de enero, 18:00", lugar: "Casa de Cultura" },
-  "Jarandilla de la Vera": { fecha: "Martes 26 de enero, 18:00", lugar: "Centro cultural" },
-  "Villanueva de la Vera": { fecha: "Jueves 4 de febrero, 18:00", lugar: "Salón municipal" },
 };
 
 /* Pueblos de La Vera (esquema, no a escala). Oeste → este. */
