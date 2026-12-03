@@ -218,6 +218,22 @@ p{margin:0;max-width:60ch}
 .split-range{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .split-range:focus-visible + .split-line .split-knob{outline:2px solid var(--ambar);outline-offset:3px}
 .screen:active .split-knob{transform:scale(.94)}
+.gm-layer::after,.gm-layer::before{display:none!important}
+.gm{position:absolute;inset:0;text-align:left;background:#141210;display:flex;flex-direction:column;font-size:12.5px;color:#E7E2DC}
+.gm-map{height:34%;background:linear-gradient(135deg,#2A2F2A,#20231F);position:relative;background-image:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.gm-map i{position:absolute;left:50%;top:55%;width:18px;height:18px;margin:-18px 0 0 -9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pimenton)}
+.gm-card{flex:1;margin-top:-14px;border-radius:16px 16px 0 0;background:#1C1916;padding:16px 14px;display:flex;flex-direction:column;gap:6px}
+.gm-name{font-size:16px;color:#fff;font-weight:600}
+.gm-meta,.gm-rate{color:#A8A29E;font-size:11.5px}
+.gm-btns{display:flex;gap:6px;margin:6px 0 4px}
+.gm-btns span{flex:1;text-align:center;padding:7px 0;border-radius:999px;background:rgba(58,154,142,.18);color:#7FD3C7;font-size:11px;font-weight:550}
+.gm-btns.off span{flex:0 0 auto;padding:7px 12px;background:rgba(255,255,255,.06);color:#A8A29E}
+.gm-row{display:flex;flex-direction:column;gap:1px;border-top:1px solid rgba(255,255,255,.07);padding-top:7px}
+.gm-row span{color:#A8A29E}
+.gm-row b{font-weight:550;white-space:nowrap}
+.layer.after .gm-row{align-items:flex-end;text-align:right}
+.gm-row b.ok{color:#4ADE80}.gm-row b.ko{color:#E0715F}
+.gm-tag{position:absolute;top:14px;right:14px;z-index:2;font-size:.68rem;font-weight:550;padding:4px 8px;border-radius:999px;background:rgba(12,10,9,.6);border:1px solid rgba(255,255,255,.16);color:#fff}
 .lbl{position:absolute;top:14px;z-index:3;font-size:.7rem;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;pointer-events:none}
 .lbl.l{left:14px}.lbl.r{right:14px}
 .lbl.r{display:none}
@@ -496,31 +512,26 @@ details[open] p{animation:reveal 220ms var(--ease)}
       <span><span data-icon="sparkle"></span>Siempre avisamos de lo que está hecho con IA</span>
     </div>
 
-    <div class="stage in d4" id="estudio">
+    <div class="stage in d4" id="ficha">
       <div class="stage-note left">
-        <b>Lo que grabas tú</b>
-        <span>Con el móvil, entre cliente y cliente, con la luz que haya.</span>
+        <b>Lo que ve hoy tu cliente</b>
+        <span>Sin horario, sin teléfono y con la carta escondida en Facebook.</span>
       </div>
 
       <div class="phone">
-        <div class="screen" id="split" style="--split:35%">
-          <div class="layer before"><svg viewBox="0 0 270 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#room"/></svg></div>
-          <div class="layer after">
-            <svg viewBox="0 0 270 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#room"/></svg>
-            <span class="ai-tag">Hecho con IA</span>
-            <p class="sub">Este finde, la garganta te espera</p>
-            <div class="reel-ui"><i></i>Casa rural · Losar</div>
-          </div>
-          <span class="lbl l">Móvil</span>
-          <input class="split-range" id="splitRange" type="range" min="0" max="100" value="35" aria-label="Comparar grabación con móvil y resultado IAestudios">
+        <div class="screen" id="split" style="--split:50%">
+          <div class="layer before gm-layer"><div class="gm"><div class="gm-map"><i></i></div><div class="gm-card"><b class="gm-name">Bar de la plaza</b><span class="gm-meta">Bar · Aldeanueva de la Vera</span><span class="gm-rate">4,3 ★ · 363 reseñas</span><div class="gm-btns off"><span>Cómo llegar</span></div><div class="gm-row"><span>Horario</span><b class="ko">Sin horario</b></div><div class="gm-row"><span>Teléfono</span><b class="ko">No aparece</b></div><div class="gm-row"><span>Carta</span><b class="ko">Solo en Facebook</b></div><div class="gm-row"><span>Reservas</span><b class="ko">—</b></div></div></div></div>
+          <div class="layer after gm-layer"><div class="gm"><div class="gm-map"><i></i></div><div class="gm-card"><b class="gm-name">Bar de la plaza</b><span class="gm-meta">Bar · Aldeanueva de la Vera</span><span class="gm-rate">4,3 ★ · 363 reseñas</span><div class="gm-btns"><span>Llamar</span><span>WhatsApp</span><span>Carta</span></div><div class="gm-row"><span>Horario</span><b class="ok">Abierto hasta 23:00</b></div><div class="gm-row"><span>Teléfono</span><b class="ok">Llamar</b></div><div class="gm-row"><span>Carta</span><b class="ok">Ver carta</b></div><div class="gm-row"><span>Reservas</span><b class="ok">Reservar mesa</b></div></div></div><span class="gm-tag">Ficha en regla</span></div>
+          <span class="lbl l">Antes</span>
+          <input class="split-range" id="splitRange" type="range" min="0" max="100" value="50" aria-label="Comparar la ficha de Google antes y después">
           <div class="split-line"><span class="split-knob"><span data-icon="arrows"></span></span></div>
         </div>
       </div>
 
       <div class="stage-note right">
-        <b>Lo que publicas</b>
-        <span>Misma persona, mismo sitio. Luz, fondo, sonido y subtítulos de estudio.</span>
-        <small>Arrastra para comparar · Ilustración de ejemplo</small>
+        <b>Lo que verá con IAestudios</b>
+        <span>Horario, WhatsApp, carta y reserva, a un toque desde Google.</span>
+        <small>Arrastra para comparar · Ejemplo ilustrativo</small>
       </div>
     </div>
   </div>
@@ -535,32 +546,9 @@ details[open] p{animation:reveal 220ms var(--ease)}
     </div>
 
     <div class="bento">
-      <!-- F · Que te encuentren bien -->
-      <article class="card surface c-f spot" id="cardF">
-        <div class="f-grid">
-          <div>
-            <h3>Que te encuentren en Google</h3>
-            <p>Antes que cualquier vídeo, lo básico: que quien te busca en el móvil vea tu horario, tu teléfono y tu carta, y pueda reservar. Te dejamos la ficha y la web al día, con precio cerrado.</p>
-            <div class="switch-row" style="margin-top:16px">
-              <span class="off">Ficha a medias</span>
-              <button class="switch" role="switch" aria-checked="false" aria-label="Ver ficha de Google completa" data-target="cardF"></button>
-              <span class="on">Ficha en regla</span>
-            </div>
-            <a href="#encontrar" class="btn btn-ghost btn-sm" style="margin-top:16px">Ver precios de ficha, carta y web</a>
-          </div>
-          <div class="gcard" aria-hidden="true">
-            <span class="g-name">Bar de la plaza · Aldeanueva</span>
-            <div class="g-row"><span>Horario</span><span class="g-val"><span class="b">Sin horario</span><span class="a">Abierto · cierra a las 23:00</span></span></div>
-            <div class="g-row"><span>Teléfono</span><span class="g-val"><span class="b">No aparece</span><span class="a">Llamar · WhatsApp</span></span></div>
-            <div class="g-row"><span>Carta</span><span class="g-val"><span class="b">Solo en Facebook</span><span class="a">Ver carta</span></span></div>
-            <div class="g-row"><span>Reservar</span><span class="g-val"><span class="b">—</span><span class="a">Reservar mesa</span></span></div>
-            <small style="color:var(--faint)">Ejemplo ilustrativo</small>
-          </div>
-        </div>
-      </article>
-
       <!-- A -->
       <article class="card surface c-a spot" id="cardA">
+        <span id="estudio" style="position:relative;top:-120px"></span>
         <h3>Del móvil al plató</h3>
         <p>Te grabas con el móvil y lo dejamos como si fuera de estudio. Sigues siendo tú, con tu cara y tu voz. Sin avatares.</p>
         <div class="demo">
