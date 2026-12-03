@@ -333,7 +333,7 @@ p{margin:0;max-width:60ch}
 .price.feature.glass{background:linear-gradient(180deg,rgba(212,67,44,.10),rgba(20,20,24,.65) 45%)}
 .variants{display:grid;gap:8px;font-size:.92rem}
 .variants div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-.variants b{color:var(--text);font-weight:550}
+.variants b{color:var(--text);font-weight:550;white-space:nowrap}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);position:relative}
 .seg button{position:relative;z-index:1;height:36px;border:0;background:none;border-radius:9px;cursor:pointer;font-size:.88rem;color:var(--muted);transition:color 150ms var(--ease),transform 100ms var(--ease)}
 .seg button:active{transform:scale(.97)}
@@ -449,6 +449,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
       <span>IAestudios<em>.es</em></span>
     </a>
     <div class="nav-links">
+      <a href="#encontrar">Google y web</a>
       <a href="#estudio">Estudio Virtual</a>
       <a href="#talleres">Talleres</a>
       <a href="#precios">Precios</a>
@@ -458,6 +459,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
   </nav>
 </header>
 <div class="pop glass" id="menuPop" role="menu" aria-label="Menú">
+  <a href="#encontrar" role="menuitem">Google y web</a>
   <a href="#estudio" role="menuitem">Estudio Virtual</a>
   <a href="#talleres" role="menuitem">Talleres</a>
   <a href="#precios" role="menuitem">Precios</a>
@@ -471,7 +473,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
   <div class="wrap">
     <div class="pill glass in"><i><span data-icon="map-pin"></span></i>IA para negocios de La Vera</div>
     <h1 class="in d1">Te enseñamos a hacerlo, o te lo hacemos</h1>
-    <p class="lead in d2">Talleres gratis en tu pueblo y contenido de aspecto profesional grabado con tu móvil. Para casas rurales, bares, comercios y productores con poco tiempo.</p>
+    <p class="lead in d2">Tu negocio bien puesto en Google y en tu web, contenido de aspecto profesional grabado con tu móvil y talleres gratis en tu pueblo. Para casas rurales, bares, comercios y productores con poco tiempo.</p>
     <div class="cta-bar in d3">
       <a href="#talleres" class="btn btn-primary"><span class="shine" aria-hidden="true"></span>Apúntate al próximo taller gratis</a>
       <a href="#contacto" class="btn btn-ghost">Reserva 15 minutos de diagnóstico</a>
@@ -598,13 +600,68 @@ details[open] p{animation:reveal 220ms var(--ease)}
   </div>
 </section>
 
+<!-- ===================== QUE TE ENCUENTREN BIEN ===================== -->
+<!-- Precios orientativos (estimación 03/12/2026, sin validar con clientes). IVA no incluido. -->
+<section id="encontrar">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Que te encuentren bien</h2>
+      <p>Antes de cualquier vídeo, lo básico: que quien te busca en el móvil encuentre tu horario, tu teléfono, tu carta y cómo reservar. Precio cerrado y por escrito.</p>
+    </div>
+
+    <div class="prices">
+      <article class="price surface">
+        <h3>Ficha de Google en regla</h3>
+        <p>Para que nadie se encuentre la persiana bajada ni llame a un teléfono que ya no es tuyo.</p>
+        <div class="amount"><small>desde</small><strong>120 €</strong></div>
+        <ul>
+          <li><span data-icon="check"></span>Nombre, dirección, teléfono o WhatsApp y horario, también en festivos</li>
+          <li><span data-icon="check"></span>Fotos, carta o servicios y enlace para reservar</li>
+          <li><span data-icon="check"></span>QR para pedir opinión a todos tus clientes, sin regalos ni trucos</li>
+          <li><span data-icon="check"></span>Lista en una semana</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost">Revisa mi ficha gratis</a>
+      </article>
+
+      <article class="price surface">
+        <h3>Carta digital con QR</h3>
+        <p>Tu carta en el móvil del cliente, que cambias en un minuto cuando cambian los platos o los precios.</p>
+        <div class="amount"><small>desde</small><strong>190 €</strong></div>
+        <ul>
+          <li><span data-icon="check"></span>Enlazada desde tu ficha de Google</li>
+          <li><span data-icon="check"></span>QR para las mesas y la puerta</li>
+          <li><span data-icon="check"></span>Con la ficha en regla, 290 € las dos cosas</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost">Quiero mi carta</a>
+      </article>
+
+      <article class="price glass feature">
+        <h3>Tu web, sencilla y tuya</h3>
+        <p>Una web que se ve bien en el móvil, con lo que tu cliente necesita saber y un botón para escribirte.</p>
+        <div class="variants">
+          <div><span>Web de una página</span><b>desde 390 €</b></div>
+          <div><span>Web para alojamiento rural con reserva directa</span><b>desde 790 €</b></div>
+          <div><span>Puesta a punto de tu web actual</span><b>desde 250 €</b></div>
+          <div><span>Mantenimiento: web, ficha y cambios pequeños</span><b>29 €/mes</b></div>
+        </div>
+        <ul>
+          <li><span data-icon="check"></span>Aviso legal y cookies en regla</li>
+          <li><span data-icon="check"></span>Sin pedirte contraseñas: tú sigues siendo el dueño</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary"><span class="shine" aria-hidden="true"></span>Pide presupuesto</a>
+      </article>
+    </div>
+    <div class="price-note">Precios orientativos, IVA no incluido. Te confirmamos el precio por escrito antes de empezar.</div>
+  </div>
+</section>
+
 <!-- ===================== PASOS ===================== -->
 <section id="como">
   <div class="wrap">
     <div class="section-head"><h2>Cómo trabajamos</h2></div>
     <ol class="steps" style="list-style:none;margin:0;padding:0">
       <li class="step surface"><span class="n">1</span><h3>Empieza gratis</h3><p>Ven a un taller en tu pueblo o reserva 15 minutos de diagnóstico. Vemos qué te sirve y qué no.</p></li>
-      <li class="step surface"><span class="n">2</span><h3>Tú eliges</h3><p>Te lo hacemos con el Estudio Virtual, o te enseñamos a hacerlo a ti. También puedes combinar las dos cosas.</p></li>
+      <li class="step surface"><span class="n">2</span><h3>Tú eliges</h3><p>Te ponemos al día la ficha de Google y la web, te hacemos el contenido con el Estudio Virtual o te enseñamos a hacerlo a ti. Puedes combinarlo como quieras.</p></li>
       <li class="step surface"><span class="n">3</span><h3>Contenido cada mes</h3><p>Con Tu Estudio, una sesión al mes y entre 8 y 12 piezas listas para publicar.</p></li>
     </ol>
   </div>
@@ -628,7 +685,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
           <li><span data-icon="check"></span>Visita a tu negocio o videollamada</li>
           <li><span data-icon="check"></span>Revisión de tus redes, tu web y tu ficha de Google</li>
           <li><span data-icon="check"></span>Plan escrito con 3 a 5 acciones concretas</li>
-          <li><span data-icon="check"></span>Se descuenta si después contratas Estudio Virtual o Tu Estudio</li>
+          <li><span data-icon="check"></span>Se descuenta de cualquier servicio que contrates después</li>
         </ul>
         <a href="#contacto" class="btn btn-ghost">Pide tu diagnóstico</a>
       </article>
@@ -745,13 +802,13 @@ details[open] p{animation:reveal 220ms var(--ease)}
       </div>
       <nav aria-label="Pie de página">
         <a href="#talleres">Talleres</a>
-        <a href="#">Aviso legal</a>
+        <a href="aviso-legal.html">Aviso legal</a>
         <a href="#estudio">Estudio Virtual</a>
-        <a href="#">Privacidad</a>
+        <a href="privacidad.html">Privacidad</a>
         <a href="#precios">Precios</a>
-        <a href="#">Cookies</a>
+        <a href="cookies.html">Cookies</a>
         <a href="#contacto">Contacto</a>
-        <a href="#">Uso de imagen e IA</a>
+        <a href="uso-imagen-ia.html">Uso de imagen e IA</a>
       </nav>
     </div>
     <div class="legal"><span>© 2026 IAestudios.es</span><span>El contenido generado con IA se etiqueta siempre como tal.</span></div>
