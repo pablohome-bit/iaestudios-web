@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IAestudios.es · IA para negocios de La Vera</title>
-<meta name="description" content="Te enseñamos a hacerlo, o te lo hacemos. Talleres gratis de IA en tu pueblo y contenido de aspecto profesional grabado con tu móvil, para negocios de La Vera.">
+<meta name="description" content="Te enseñamos a hacerlo, o te lo hacemos. Tu ficha de Google y tu web al día, contenido de aspecto profesional grabado con tu móvil y talleres gratis de IA en tu pueblo, para negocios de La Vera.">
 <meta name="theme-color" content="#0C0A09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,6 +241,17 @@ p{margin:0;max-width:60ch}
 .card > *{position:relative;z-index:1}
 .card p{font-size:.98rem}
 .card .demo{margin-top:auto;padding-top:12px}
+.c-f{grid-column:span 6;grid-row:auto}
+.c-f .f-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.gcard{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);padding:14px 16px;display:grid;gap:8px;font-size:.92rem}
+.gcard .g-name{color:var(--text);font-weight:600}
+.gcard .g-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.gcard .g-row > span:first-child{color:var(--faint)}
+.gcard .g-val{position:relative;text-align:right}
+.gcard .g-val .a{display:none;color:var(--ok)}
+.gcard .g-val .b{color:var(--pimenton)}
+.c-f.is-on .gcard .g-val .a{display:inline}
+.c-f.is-on .gcard .g-val .b{display:none}
 .c-a{grid-column:span 4;grid-row:span 2}
 .c-b{grid-column:span 2}
 .c-d{grid-column:span 2}
@@ -404,7 +415,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
 /* Responsive */
 @media (max-width:980px){
   .bento{grid-template-columns:repeat(2,1fr)}
-  .c-a{grid-column:span 2;grid-row:auto}
+  .c-a,.c-f{grid-column:span 2;grid-row:auto}
   .c-b,.c-d{grid-column:span 1}
   .c-c,.c-e{grid-column:span 2}
   .prices{grid-template-columns:1fr 1fr}
@@ -422,7 +433,8 @@ details[open] p{animation:reveal 220ms var(--ease)}
   .nav{gap:10px;padding:6px 6px 6px 16px}
   .hero{padding-top:132px}
   .bento,.steps,.quotes,.prices{grid-template-columns:1fr}
-  .c-a,.c-b,.c-c,.c-d,.c-e,.price.feature{grid-column:auto}
+  .c-a,.c-b,.c-c,.c-d,.c-e,.c-f,.price.feature{grid-column:auto}
+  .c-f .f-grid{grid-template-columns:1fr}
   .months{grid-template-columns:repeat(4,1fr)}
   .phone{width:260px}
   .final{padding:56px 22px}
@@ -475,8 +487,8 @@ details[open] p{animation:reveal 220ms var(--ease)}
     <h1 class="in d1">Te enseñamos a hacerlo, o te lo hacemos</h1>
     <p class="lead in d2">Tu negocio bien puesto en Google y en tu web, contenido de aspecto profesional grabado con tu móvil y talleres gratis en tu pueblo. Para casas rurales, bares, comercios y productores con poco tiempo.</p>
     <div class="cta-bar in d3">
-      <a href="#talleres" class="btn btn-primary"><span class="shine" aria-hidden="true"></span>Apúntate al próximo taller gratis</a>
-      <a href="#contacto" class="btn btn-ghost">Reserva 15 minutos de diagnóstico</a>
+      <a href="#encontrar" class="btn btn-primary"><span class="shine" aria-hidden="true"></span>Revisamos gratis tu ficha de Google</a>
+      <a href="#talleres" class="btn btn-ghost">Apúntate a un taller gratis</a>
     </div>
     <div class="trust in d3">
       <span><span data-icon="home"></span>Somos de La Vera</span>
@@ -523,6 +535,30 @@ details[open] p{animation:reveal 220ms var(--ease)}
     </div>
 
     <div class="bento">
+      <!-- F · Que te encuentren bien -->
+      <article class="card surface c-f spot" id="cardF">
+        <div class="f-grid">
+          <div>
+            <h3>Que te encuentren en Google</h3>
+            <p>Antes que cualquier vídeo, lo básico: que quien te busca en el móvil vea tu horario, tu teléfono y tu carta, y pueda reservar. Te dejamos la ficha y la web al día, con precio cerrado.</p>
+            <div class="switch-row" style="margin-top:16px">
+              <span class="off">Ficha a medias</span>
+              <button class="switch" role="switch" aria-checked="false" aria-label="Ver ficha de Google completa" data-target="cardF"></button>
+              <span class="on">Ficha en regla</span>
+            </div>
+            <a href="#encontrar" class="btn btn-ghost btn-sm" style="margin-top:16px">Ver precios de ficha, carta y web</a>
+          </div>
+          <div class="gcard" aria-hidden="true">
+            <span class="g-name">Bar de la plaza · Aldeanueva</span>
+            <div class="g-row"><span>Horario</span><span class="g-val"><span class="b">Sin horario</span><span class="a">Abierto · cierra a las 23:00</span></span></div>
+            <div class="g-row"><span>Teléfono</span><span class="g-val"><span class="b">No aparece</span><span class="a">Llamar · WhatsApp</span></span></div>
+            <div class="g-row"><span>Carta</span><span class="g-val"><span class="b">Solo en Facebook</span><span class="a">Ver carta</span></span></div>
+            <div class="g-row"><span>Reservar</span><span class="g-val"><span class="b">—</span><span class="a">Reservar mesa</span></span></div>
+            <small style="color:var(--faint)">Ejemplo ilustrativo</small>
+          </div>
+        </div>
+      </article>
+
       <!-- A -->
       <article class="card surface c-a spot" id="cardA">
         <h3>Del móvil al plató</h3>
@@ -660,7 +696,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
   <div class="wrap">
     <div class="section-head"><h2>Cómo trabajamos</h2></div>
     <ol class="steps" style="list-style:none;margin:0;padding:0">
-      <li class="step surface"><span class="n">1</span><h3>Empieza gratis</h3><p>Ven a un taller en tu pueblo o reserva 15 minutos de diagnóstico. Vemos qué te sirve y qué no.</p></li>
+      <li class="step surface"><span class="n">1</span><h3>Empieza gratis</h3><p>Pide que revisemos tu ficha de Google, ven a un taller en tu pueblo o reserva 15 minutos de diagnóstico. Vemos qué te sirve y qué no.</p></li>
       <li class="step surface"><span class="n">2</span><h3>Tú eliges</h3><p>Te ponemos al día la ficha de Google y la web, te hacemos el contenido con el Estudio Virtual o te enseñamos a hacerlo a ti. Puedes combinarlo como quieras.</p></li>
       <li class="step surface"><span class="n">3</span><h3>Contenido cada mes</h3><p>Con Tu Estudio, una sesión al mes y entre 8 y 12 piezas listas para publicar.</p></li>
     </ol>
