@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IAestudios.es · IA para negocios de La Vera</title>
-<meta name="description" content="Te enseñamos a hacerlo, o te lo hacemos. Talleres gratis de IA en tu pueblo y contenido de aspecto profesional grabado con tu móvil, para negocios de La Vera.">
+<meta name="description" content="Te enseñamos a hacerlo, o te lo hacemos. Tu ficha de Google y tu web al día, contenido de aspecto profesional grabado con tu móvil y talleres gratis de IA en tu pueblo, para negocios de La Vera.">
 <meta name="theme-color" content="#0C0A09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
 
   QUÉ EDITAR ANTES DE PUBLICAR
     1. CONFIG (al final del archivo): WhatsApp, email.
-    2. TALLERES: fechas y lugares son DATOS DE EJEMPLO.
+    2. TALLERES: añadir solo talleres confirmados (vacío = "avísame").
     3. Testimonios: son EJEMPLOS; sustituir por reales con permiso firmado.
     4. Precios: orientativos, sin validar con clientes.
   ============================================================
@@ -218,6 +218,22 @@ p{margin:0;max-width:60ch}
 .split-range{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .split-range:focus-visible + .split-line .split-knob{outline:2px solid var(--ambar);outline-offset:3px}
 .screen:active .split-knob{transform:scale(.94)}
+.gm-layer::after,.gm-layer::before{display:none!important}
+.gm{position:absolute;inset:0;text-align:left;background:#141210;display:flex;flex-direction:column;font-size:12.5px;color:#E7E2DC}
+.gm-map{height:34%;background:linear-gradient(135deg,#2A2F2A,#20231F);position:relative;background-image:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.gm-map i{position:absolute;left:50%;top:55%;width:18px;height:18px;margin:-18px 0 0 -9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pimenton)}
+.gm-card{flex:1;margin-top:-14px;border-radius:16px 16px 0 0;background:#1C1916;padding:16px 14px;display:flex;flex-direction:column;gap:6px}
+.gm-name{font-size:16px;color:#fff;font-weight:600}
+.gm-meta,.gm-rate{color:#A8A29E;font-size:11.5px}
+.gm-btns{display:flex;gap:6px;margin:6px 0 4px}
+.gm-btns span{flex:1;text-align:center;padding:7px 0;border-radius:999px;background:rgba(58,154,142,.18);color:#7FD3C7;font-size:11px;font-weight:550}
+.gm-btns.off span{flex:0 0 auto;padding:7px 12px;background:rgba(255,255,255,.06);color:#A8A29E}
+.gm-row{display:flex;flex-direction:column;gap:1px;border-top:1px solid rgba(255,255,255,.07);padding-top:7px}
+.gm-row span{color:#A8A29E}
+.gm-row b{font-weight:550;white-space:nowrap}
+.layer.after .gm-row{align-items:flex-end;text-align:right}
+.gm-row b.ok{color:#4ADE80}.gm-row b.ko{color:#E0715F}
+.gm-tag{position:absolute;top:14px;right:14px;z-index:2;font-size:.68rem;font-weight:550;padding:4px 8px;border-radius:999px;background:rgba(12,10,9,.6);border:1px solid rgba(255,255,255,.16);color:#fff}
 .lbl{position:absolute;top:14px;z-index:3;font-size:.7rem;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;pointer-events:none}
 .lbl.l{left:14px}.lbl.r{right:14px}
 .lbl.r{display:none}
@@ -241,6 +257,17 @@ p{margin:0;max-width:60ch}
 .card > *{position:relative;z-index:1}
 .card p{font-size:.98rem}
 .card .demo{margin-top:auto;padding-top:12px}
+.c-f{grid-column:span 6;grid-row:auto}
+.c-f .f-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.gcard{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);padding:14px 16px;display:grid;gap:8px;font-size:.92rem}
+.gcard .g-name{color:var(--text);font-weight:600}
+.gcard .g-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.gcard .g-row > span:first-child{color:var(--faint)}
+.gcard .g-val{position:relative;text-align:right}
+.gcard .g-val .a{display:none;color:var(--ok)}
+.gcard .g-val .b{color:var(--pimenton)}
+.c-f.is-on .gcard .g-val .a{display:inline}
+.c-f.is-on .gcard .g-val .b{display:none}
 .c-a{grid-column:span 4;grid-row:span 2}
 .c-b{grid-column:span 2}
 .c-d{grid-column:span 2}
@@ -333,7 +360,7 @@ p{margin:0;max-width:60ch}
 .price.feature.glass{background:linear-gradient(180deg,rgba(212,67,44,.10),rgba(20,20,24,.65) 45%)}
 .variants{display:grid;gap:8px;font-size:.92rem}
 .variants div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-.variants b{color:var(--text);font-weight:550}
+.variants b{color:var(--text);font-weight:550;white-space:nowrap}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);position:relative}
 .seg button{position:relative;z-index:1;height:36px;border:0;background:none;border-radius:9px;cursor:pointer;font-size:.88rem;color:var(--muted);transition:color 150ms var(--ease),transform 100ms var(--ease)}
 .seg button:active{transform:scale(.97)}
@@ -404,7 +431,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
 /* Responsive */
 @media (max-width:980px){
   .bento{grid-template-columns:repeat(2,1fr)}
-  .c-a{grid-column:span 2;grid-row:auto}
+  .c-a,.c-f{grid-column:span 2;grid-row:auto}
   .c-b,.c-d{grid-column:span 1}
   .c-c,.c-e{grid-column:span 2}
   .prices{grid-template-columns:1fr 1fr}
@@ -422,7 +449,8 @@ details[open] p{animation:reveal 220ms var(--ease)}
   .nav{gap:10px;padding:6px 6px 6px 16px}
   .hero{padding-top:132px}
   .bento,.steps,.quotes,.prices{grid-template-columns:1fr}
-  .c-a,.c-b,.c-c,.c-d,.c-e,.price.feature{grid-column:auto}
+  .c-a,.c-b,.c-c,.c-d,.c-e,.c-f,.price.feature{grid-column:auto}
+  .c-f .f-grid{grid-template-columns:1fr}
   .months{grid-template-columns:repeat(4,1fr)}
   .phone{width:260px}
   .final{padding:56px 22px}
@@ -449,6 +477,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
       <span>IAestudios<em>.es</em></span>
     </a>
     <div class="nav-links">
+      <a href="#encontrar">Google y web</a>
       <a href="#estudio">Estudio Virtual</a>
       <a href="#talleres">Talleres</a>
       <a href="#precios">Precios</a>
@@ -458,6 +487,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
   </nav>
 </header>
 <div class="pop glass" id="menuPop" role="menu" aria-label="Menú">
+  <a href="#encontrar" role="menuitem">Google y web</a>
   <a href="#estudio" role="menuitem">Estudio Virtual</a>
   <a href="#talleres" role="menuitem">Talleres</a>
   <a href="#precios" role="menuitem">Precios</a>
@@ -471,10 +501,10 @@ details[open] p{animation:reveal 220ms var(--ease)}
   <div class="wrap">
     <div class="pill glass in"><i><span data-icon="map-pin"></span></i>IA para negocios de La Vera</div>
     <h1 class="in d1">Te enseñamos a hacerlo, o te lo hacemos</h1>
-    <p class="lead in d2">Talleres gratis en tu pueblo y contenido de aspecto profesional grabado con tu móvil. Para casas rurales, bares, comercios y productores con poco tiempo.</p>
+    <p class="lead in d2">Tu negocio bien puesto en Google y en tu web, contenido de aspecto profesional grabado con tu móvil y talleres gratis en tu pueblo. Para casas rurales, bares, comercios y productores con poco tiempo.</p>
     <div class="cta-bar in d3">
-      <a href="#talleres" class="btn btn-primary"><span class="shine" aria-hidden="true"></span>Apúntate al próximo taller gratis</a>
-      <a href="#contacto" class="btn btn-ghost">Reserva 15 minutos de diagnóstico</a>
+      <a href="#encontrar" class="btn btn-primary"><span class="shine" aria-hidden="true"></span>Revisamos gratis tu ficha de Google</a>
+      <a href="#talleres" class="btn btn-ghost">Apúntate a un taller gratis</a>
     </div>
     <div class="trust in d3">
       <span><span data-icon="home"></span>Somos de La Vera</span>
@@ -482,31 +512,26 @@ details[open] p{animation:reveal 220ms var(--ease)}
       <span><span data-icon="sparkle"></span>Siempre avisamos de lo que está hecho con IA</span>
     </div>
 
-    <div class="stage in d4" id="estudio">
+    <div class="stage in d4" id="ficha">
       <div class="stage-note left">
-        <b>Lo que grabas tú</b>
-        <span>Con el móvil, entre cliente y cliente, con la luz que haya.</span>
+        <b>Lo que ve hoy tu cliente</b>
+        <span>Sin horario, sin teléfono y con la carta escondida en Facebook.</span>
       </div>
 
       <div class="phone">
-        <div class="screen" id="split" style="--split:35%">
-          <div class="layer before"><svg viewBox="0 0 270 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#room"/></svg></div>
-          <div class="layer after">
-            <svg viewBox="0 0 270 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#room"/></svg>
-            <span class="ai-tag">Hecho con IA</span>
-            <p class="sub">Este finde, la garganta te espera</p>
-            <div class="reel-ui"><i></i>Casa rural · Losar</div>
-          </div>
-          <span class="lbl l">Móvil</span>
-          <input class="split-range" id="splitRange" type="range" min="0" max="100" value="35" aria-label="Comparar grabación con móvil y resultado IAestudios">
+        <div class="screen" id="split" style="--split:50%">
+          <div class="layer before gm-layer"><div class="gm"><div class="gm-map"><i></i></div><div class="gm-card"><b class="gm-name">Bar de la plaza</b><span class="gm-meta">Bar · Aldeanueva de la Vera</span><span class="gm-rate">4,3 ★ · 363 reseñas</span><div class="gm-btns off"><span>Cómo llegar</span></div><div class="gm-row"><span>Horario</span><b class="ko">Sin horario</b></div><div class="gm-row"><span>Teléfono</span><b class="ko">No aparece</b></div><div class="gm-row"><span>Carta</span><b class="ko">Solo en Facebook</b></div><div class="gm-row"><span>Reservas</span><b class="ko">—</b></div></div></div></div>
+          <div class="layer after gm-layer"><div class="gm"><div class="gm-map"><i></i></div><div class="gm-card"><b class="gm-name">Bar de la plaza</b><span class="gm-meta">Bar · Aldeanueva de la Vera</span><span class="gm-rate">4,3 ★ · 363 reseñas</span><div class="gm-btns"><span>Llamar</span><span>WhatsApp</span><span>Carta</span></div><div class="gm-row"><span>Horario</span><b class="ok">Abierto hasta 23:00</b></div><div class="gm-row"><span>Teléfono</span><b class="ok">Llamar</b></div><div class="gm-row"><span>Carta</span><b class="ok">Ver carta</b></div><div class="gm-row"><span>Reservas</span><b class="ok">Reservar mesa</b></div></div></div><span class="gm-tag">Ficha en regla</span></div>
+          <span class="lbl l">Antes</span>
+          <input class="split-range" id="splitRange" type="range" min="0" max="100" value="50" aria-label="Comparar la ficha de Google antes y después">
           <div class="split-line"><span class="split-knob"><span data-icon="arrows"></span></span></div>
         </div>
       </div>
 
       <div class="stage-note right">
-        <b>Lo que publicas</b>
-        <span>Misma persona, mismo sitio. Luz, fondo, sonido y subtítulos de estudio.</span>
-        <small>Arrastra para comparar · Ilustración de ejemplo</small>
+        <b>Lo que verá con IAestudios</b>
+        <span>Horario, WhatsApp, carta y reserva, a un toque desde Google.</span>
+        <small>Arrastra para comparar · Ejemplo ilustrativo</small>
       </div>
     </div>
   </div>
@@ -523,6 +548,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
     <div class="bento">
       <!-- A -->
       <article class="card surface c-a spot" id="cardA">
+        <span id="estudio" style="position:relative;top:-120px"></span>
         <h3>Del móvil al plató</h3>
         <p>Te grabas con el móvil y lo dejamos como si fuera de estudio. Sigues siendo tú, con tu cara y tu voz. Sin avatares.</p>
         <div class="demo">
@@ -547,7 +573,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
           <button class="select-btn" id="townBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="townPop">
             <span id="townLabel">Elige tu pueblo</span><span data-icon="chevron"></span>
           </button>
-          <div class="taller-out none" id="tallerOut" aria-live="polite"><small>Elige tu pueblo y te decimos cuándo es el próximo taller.</small></div>
+          <div class="taller-out none" id="tallerOut" aria-live="polite"><small>Elige tu pueblo y te avisamos cuando haya taller.</small></div>
         </div>
       </article>
 
@@ -598,13 +624,68 @@ details[open] p{animation:reveal 220ms var(--ease)}
   </div>
 </section>
 
+<!-- ===================== QUE TE ENCUENTREN BIEN ===================== -->
+<!-- Precios orientativos (estimación 03/12/2026, sin validar con clientes). IVA no incluido. -->
+<section id="encontrar">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Que te encuentren bien</h2>
+      <p>Antes de cualquier vídeo, lo básico: que quien te busca en el móvil encuentre tu horario, tu teléfono, tu carta y cómo reservar. Precio cerrado y por escrito.</p>
+    </div>
+
+    <div class="prices">
+      <article class="price surface">
+        <h3>Ficha de Google en regla</h3>
+        <p>Para que nadie se encuentre la persiana bajada ni llame a un teléfono que ya no es tuyo.</p>
+        <div class="amount"><small>desde</small><strong>120 €</strong></div>
+        <ul>
+          <li><span data-icon="check"></span>Nombre, dirección, teléfono o WhatsApp y horario, también en festivos</li>
+          <li><span data-icon="check"></span>Fotos, carta o servicios y enlace para reservar</li>
+          <li><span data-icon="check"></span>QR para pedir opinión a todos tus clientes, sin regalos ni trucos</li>
+          <li><span data-icon="check"></span>Lista en una semana</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost">Revisa mi ficha gratis</a>
+      </article>
+
+      <article class="price surface">
+        <h3>Carta digital con QR</h3>
+        <p>Tu carta en el móvil del cliente, que cambias en un minuto cuando cambian los platos o los precios.</p>
+        <div class="amount"><small>desde</small><strong>190 €</strong></div>
+        <ul>
+          <li><span data-icon="check"></span>Enlazada desde tu ficha de Google</li>
+          <li><span data-icon="check"></span>QR para las mesas y la puerta</li>
+          <li><span data-icon="check"></span>Con la ficha en regla, 290 € las dos cosas</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost">Quiero mi carta</a>
+      </article>
+
+      <article class="price glass feature">
+        <h3>Tu web, sencilla y tuya</h3>
+        <p>Una web que se ve bien en el móvil, con lo que tu cliente necesita saber y un botón para escribirte.</p>
+        <div class="variants">
+          <div><span>Web de una página</span><b>desde 390 €</b></div>
+          <div><span>Web para alojamiento rural con reserva directa</span><b>desde 790 €</b></div>
+          <div><span>Puesta a punto de tu web actual</span><b>desde 250 €</b></div>
+          <div><span>Mantenimiento: web, ficha y cambios pequeños</span><b>29 €/mes</b></div>
+        </div>
+        <ul>
+          <li><span data-icon="check"></span>Aviso legal y cookies en regla</li>
+          <li><span data-icon="check"></span>Sin pedirte contraseñas: tú sigues siendo el dueño</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary"><span class="shine" aria-hidden="true"></span>Pide presupuesto</a>
+      </article>
+    </div>
+    <div class="price-note">Precios orientativos, IVA no incluido. Te confirmamos el precio por escrito antes de empezar.</div>
+  </div>
+</section>
+
 <!-- ===================== PASOS ===================== -->
 <section id="como">
   <div class="wrap">
     <div class="section-head"><h2>Cómo trabajamos</h2></div>
     <ol class="steps" style="list-style:none;margin:0;padding:0">
-      <li class="step surface"><span class="n">1</span><h3>Empieza gratis</h3><p>Ven a un taller en tu pueblo o reserva 15 minutos de diagnóstico. Vemos qué te sirve y qué no.</p></li>
-      <li class="step surface"><span class="n">2</span><h3>Tú eliges</h3><p>Te lo hacemos con el Estudio Virtual, o te enseñamos a hacerlo a ti. También puedes combinar las dos cosas.</p></li>
+      <li class="step surface"><span class="n">1</span><h3>Empieza gratis</h3><p>Pide que revisemos tu ficha de Google, ven a un taller en tu pueblo o reserva 15 minutos de diagnóstico. Vemos qué te sirve y qué no.</p></li>
+      <li class="step surface"><span class="n">2</span><h3>Tú eliges</h3><p>Te ponemos al día la ficha de Google y la web, te hacemos el contenido con el Estudio Virtual o te enseñamos a hacerlo a ti. Puedes combinarlo como quieras.</p></li>
       <li class="step surface"><span class="n">3</span><h3>Contenido cada mes</h3><p>Con Tu Estudio, una sesión al mes y entre 8 y 12 piezas listas para publicar.</p></li>
     </ol>
   </div>
@@ -628,7 +709,7 @@ details[open] p{animation:reveal 220ms var(--ease)}
           <li><span data-icon="check"></span>Visita a tu negocio o videollamada</li>
           <li><span data-icon="check"></span>Revisión de tus redes, tu web y tu ficha de Google</li>
           <li><span data-icon="check"></span>Plan escrito con 3 a 5 acciones concretas</li>
-          <li><span data-icon="check"></span>Se descuenta si después contratas Estudio Virtual o Tu Estudio</li>
+          <li><span data-icon="check"></span>Se descuenta de cualquier servicio que contrates después</li>
         </ul>
         <a href="#contacto" class="btn btn-ghost">Pide tu diagnóstico</a>
       </article>
@@ -741,17 +822,17 @@ details[open] p{animation:reveal 220ms var(--ease)}
       <div>
         <a href="#top" class="logo"><svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="6" stroke="#FAF6F1" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="#D4432C"/></svg><span>IAestudios<em>.es</em></span></a>
         <p class="claim">IA con los pies en La Vera.</p>
-        <div class="status"><span class="pulse" aria-hidden="true"></span><span id="statusText">Plazas abiertas para los talleres de invierno</span></div>
+        <div class="status"><span class="pulse" aria-hidden="true"></span><span id="statusText">Preparando los primeros talleres · apúntate y te avisamos</span></div>
       </div>
       <nav aria-label="Pie de página">
         <a href="#talleres">Talleres</a>
-        <a href="#">Aviso legal</a>
+        <a href="aviso-legal.html">Aviso legal</a>
         <a href="#estudio">Estudio Virtual</a>
-        <a href="#">Privacidad</a>
+        <a href="privacidad.html">Privacidad</a>
         <a href="#precios">Precios</a>
-        <a href="#">Cookies</a>
+        <a href="cookies.html">Cookies</a>
         <a href="#contacto">Contacto</a>
-        <a href="#">Uso de imagen e IA</a>
+        <a href="uso-imagen-ia.html">Uso de imagen e IA</a>
       </nav>
     </div>
     <div class="legal"><span>© 2026 IAestudios.es</span><span>El contenido generado con IA se etiqueta siempre como tal.</span></div>
@@ -835,11 +916,9 @@ const CONFIG = {
   email: "hola@iaestudios.es",       // Comprobar que el buzón existe
 };
 
-/* Talleres: DATOS DE EJEMPLO. Cambiar fechas y lugares reales. */
+/* Talleres confirmados. Vacío = ninguno confirmado: la web ofrece "avísame".
+   Formato: "Jaraíz de la Vera": { fecha: "Jueves 14 de enero, 18:00", lugar: "Casa de Cultura" }, */
 const TALLERES = {
-  "Jaraíz de la Vera":     { fecha: "Jueves 14 de enero, 18:00", lugar: "Casa de Cultura" },
-  "Jarandilla de la Vera": { fecha: "Martes 26 de enero, 18:00", lugar: "Centro cultural" },
-  "Villanueva de la Vera": { fecha: "Jueves 4 de febrero, 18:00", lugar: "Salón municipal" },
 };
 
 /* Pueblos de La Vera (esquema, no a escala). Oeste → este. */
