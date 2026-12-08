@@ -3,1042 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IAestudios.es · IA para negocios de La Vera</title>
-<meta name="description" content="Te enseñamos a hacerlo, o te lo hacemos. Talleres gratis de IA en tu pueblo y contenido de aspecto profesional grabado con tu móvil, para negocios de La Vera.">
-<meta name="theme-color" content="#0C0A09">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!--
-  ============================================================
-  IAestudios.es — Landing v1 (27/11/2026)
-  ------------------------------------------------------------
-  SISTEMA DE DISEÑO
-  Paleta (oscura con calidez local):
-    --bg        #0C0A09  carbón cálido (fondo)
-    --surface   rgba(24,19,17,.65)  cristal líquido
-    --text      #FAF6F1  blanco hueso (titulares)
-    --muted     #A8A29E  gris piedra (cuerpo)
-    --pimenton  #D4432C  acento principal (CTA, foco)
-    --garganta  #3A9A8E  acento secundario (agua de las gargantas)
-    --ambar     #E8A33D  solo en el halo del CTA
-  Aurora: manchas radiales pimentón + garganta, opacidad < 12 %.
-
-  BENTO GRID (6 columnas en escritorio)
-    ┌───────────────────────┬───────────┐
-    │ A  Del móvil al plató │ B Talleres│
-    │    (interruptor)      ├───────────┤
-    │                       │ D Etiqueta│
-    ├───────────┬───────────┴───────────┤
-    │ C Año     │ E Mapa de La Vera     │
-    └───────────┴───────────────────────┘
-
-  QUÉ EDITAR ANTES DE PUBLICAR
-    1. CONFIG (al final del archivo): WhatsApp, email.
-    2. TALLERES: fechas y lugares son DATOS DE EJEMPLO.
-    3. Testimonios: son EJEMPLOS; sustituir por reales con permiso firmado.
-    4. Precios: orientativos, sin validar con clientes.
-  ============================================================
--->
-<style>
-@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-
-:root{
-  --bg:#0C0A09;
-  --surface:rgba(24,19,17,.65);
-  --surface-solid:#15110F;
-  --text:#FAF6F1;
-  --muted:#A8A29E;
-  --faint:#78716C;
-  --pimenton:#D4432C;
-  --pimenton-soft:rgba(212,67,44,.14);
-  --garganta:#3A9A8E;
-  --ambar:#E8A33D;
-  --ok:#4ADE80;
-  --line:rgba(255,255,255,.08);
-  --line-strong:rgba(255,255,255,.14);
-  --inner:inset 0 1px 0 0 rgba(255,255,255,.1);
-  --ease:cubic-bezier(.22,1,.36,1);
-  --r-lg:24px; --r-md:16px; --r-sm:10px;
-  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--bg);color:var(--muted);
-  font-family:var(--font);font-size:17px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:hidden;
-}
-img,svg{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ambar);outline-offset:3px;border-radius:8px}
-::selection{background:var(--pimenton);color:#fff}
-
-/* Aurora ambiental */
-.aurora{position:absolute;inset:0 0 auto 0;height:900px;pointer-events:none;z-index:0;overflow:hidden}
-.aurora::before,.aurora::after{content:"";position:absolute;border-radius:50%;filter:blur(90px)}
-.aurora::before{width:720px;height:520px;left:8%;top:-220px;background:radial-gradient(closest-side,rgba(212,67,44,.11),transparent)}
-.aurora::after{width:640px;height:480px;right:4%;top:-160px;background:radial-gradient(closest-side,rgba(58,154,142,.09),transparent)}
-
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto;position:relative;z-index:1}
-section{padding-block:112px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* Tipografía */
-h1,h2,h3{margin:0;color:var(--text);letter-spacing:-.03em;line-height:1.1;font-weight:600}
-h1,h2{background:linear-gradient(180deg,#FFFFFF 30%,#A8A29E 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-h1{font-size:clamp(2.6rem,6.4vw,4.9rem);font-weight:650}
-h2{font-size:clamp(2rem,4vw,3rem)}
-h3{font-size:1.2rem;letter-spacing:-.02em;line-height:1.25}
-p{margin:0;max-width:60ch}
-.lead{font-size:1.15rem;color:var(--muted)}
-.section-head{display:grid;gap:16px;margin-bottom:48px}
-.section-head p{font-size:1.08rem}
-
-/* Superficies */
-.surface{
-  background:var(--surface-solid);
-  border:1px solid var(--line);
-  box-shadow:var(--inner);
-  border-radius:var(--r-lg);
-}
-.glass{
-  background:var(--surface);
-  -webkit-backdrop-filter:blur(16px) saturate(180%);
-  backdrop-filter:blur(16px) saturate(180%);
-  border:1px solid var(--line);
-  box-shadow:var(--inner);
-}
-
-/* Botones */
-.btn{
-  --h:48px;
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  height:var(--h);padding:0 22px;border-radius:999px;border:0;cursor:pointer;
-  font-weight:550;font-size:.98rem;letter-spacing:-.01em;white-space:nowrap;
-  position:relative;isolation:isolate;
-  transition:transform 100ms var(--ease),background-color 200ms var(--ease),border-color 200ms var(--ease),color 200ms var(--ease);
-}
-.btn:active{transform:scale(.97)}
-.btn svg{width:18px;height:18px}
-.btn-sm{--h:36px;padding:0 16px;font-size:.88rem}
-.btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--line-strong);color:var(--text);box-shadow:var(--inner)}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
-.btn-solid{background:var(--text);color:#1A1412}
-.btn-solid:hover{background:#fff}
-
-/* CTA principal: halo cónico + shimmer */
-.btn-primary{background:var(--pimenton);color:#fff;overflow:visible}
-.btn-primary::before{
-  content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-2;
-  background:conic-gradient(from var(--angle),var(--pimenton),var(--ambar),var(--garganta),var(--pimenton));
-  opacity:.75;filter:blur(.5px);
-}
-.btn-primary::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
-  background:var(--pimenton);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
-}
-.btn-primary:hover::before{animation:spin 2.4s linear infinite;opacity:1}
-.btn-primary .shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.btn-primary .shine::before{
-  content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;
-  background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);
-  transform:translateX(0) skewX(-12deg);
-}
-.btn-primary:hover .shine::before{transform:translateX(420%) skewX(-12deg);transition:transform 250ms var(--ease)}
-.btn-primary:hover{transform:translateY(-1px)}
-.btn-primary:active{transform:scale(.97)}
-@keyframes spin{to{--angle:360deg}}
-
-/* Header flotante */
-.header{position:fixed;top:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px}
-.nav{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px}
-.logo{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:600;letter-spacing:-.02em;margin-right:14px}
-.logo-mark{width:22px;height:22px}
-.logo span em{font-style:normal;color:var(--faint);font-weight:500}
-.nav-links{display:flex;gap:2px}
-.nav-links a{padding:8px 14px;border-radius:999px;font-size:.92rem;color:var(--muted);transition:color 150ms var(--ease),background-color 150ms var(--ease)}
-.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
-.nav .btn-sm{margin-left:8px}
-.menu-btn{display:none;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;align-items:center;justify-content:center;cursor:pointer;transition:transform 100ms var(--ease)}
-.menu-btn:active{transform:scale(.97)}
-.menu-btn svg{width:18px;height:18px}
-
-/* Popovers con origen consciente */
-.pop{
-  position:fixed;z-index:60;min-width:220px;padding:8px;border-radius:var(--r-md);
-  opacity:0;transform:scale(.96);filter:blur(4px);pointer-events:none;
-  transition:opacity 180ms var(--ease),transform 200ms var(--ease),filter 200ms var(--ease);
-}
-.pop.open{opacity:1;transform:scale(1);filter:blur(0);pointer-events:auto}
-.pop a,.pop button.opt{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:var(--r-sm);color:var(--text);background:none;border:0;cursor:pointer;font-size:.95rem;transition:background-color 150ms var(--ease)}
-.pop a:hover,.pop button.opt:hover,.pop button.opt[aria-selected="true"]{background:rgba(255,255,255,.07)}
-.pop p{font-size:.88rem;padding:6px 8px;max-width:34ch}
-
-/* HERO */
-.hero{padding-top:168px;padding-bottom:72px;text-align:center}
-.hero .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;font-size:.88rem;color:var(--text);margin-bottom:28px}
-.hero .pill i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--pimenton-soft);color:var(--pimenton)}
-.hero .pill i svg{width:13px;height:13px}
-.hero h1{max-width:13ch;margin-inline:auto}
-.hero .lead{margin:24px auto 0;max-width:52ch}
-.cta-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
-.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:22px;font-size:.88rem;color:var(--faint)}
-.trust span{display:inline-flex;align-items:center;gap:6px}
-.trust svg{width:15px;height:15px;color:var(--garganta)}
-
-/* Mockup antes/después */
-.stage{margin:72px auto 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;max-width:980px}
-.stage-note{text-align:left;font-size:.95rem;display:grid;gap:6px}
-.stage-note.right{text-align:right;justify-items:end}
-.stage-note b{color:var(--text);font-weight:550}
-.stage-note small{color:var(--faint);font-size:.82rem}
-.phone{
-  position:relative;width:290px;aspect-ratio:9/18.5;border-radius:44px;padding:10px;
-  background:linear-gradient(160deg,#2A2320,#120E0C);
-  border:1px solid var(--line-strong);
-  box-shadow:var(--inner),0 40px 120px -20px rgba(212,67,44,.35),0 20px 60px -30px rgba(58,154,142,.4);
-}
-.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000;touch-action:pan-y}
-.layer{position:absolute;inset:0}
-.layer svg{width:100%;height:100%}
-.layer.before svg{filter:saturate(.45) brightness(.62) contrast(.82) blur(.7px);transform:rotate(-1.6deg) scale(1.06)}
-.layer.before::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.layer.after{clip-path:inset(0 0 0 var(--split,50%))}
-.layer.after::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 70% at 30% 20%,rgba(255,196,130,.22),transparent 60%),radial-gradient(140% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45))}
-.sub{position:absolute;left:14px;right:14px;bottom:64px;z-index:2;text-align:center;font-weight:600;font-size:.95rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);letter-spacing:-.01em}
-.ai-tag{position:absolute;top:44px;right:14px;z-index:2;font-size:.68rem;font-weight:550;padding:4px 8px;border-radius:999px;background:rgba(12,10,9,.6);border:1px solid rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.reel-ui{position:absolute;left:14px;bottom:20px;z-index:2;display:flex;align-items:center;gap:8px;font-size:.75rem;color:rgba(255,255,255,.85)}
-.reel-ui i{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--pimenton),var(--ambar))}
-.split-line{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;margin-left:-1px;background:rgba(255,255,255,.9);z-index:3;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.4)}
-.split-knob{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;color:#1A1412;display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.4);transition:transform 100ms var(--ease)}
-.split-knob svg{width:18px;height:18px}
-.split-range{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.split-range:focus-visible + .split-line .split-knob{outline:2px solid var(--ambar);outline-offset:3px}
-.screen:active .split-knob{transform:scale(.94)}
-.lbl{position:absolute;top:14px;z-index:3;font-size:.7rem;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;pointer-events:none}
-.lbl.l{left:14px}.lbl.r{right:14px}
-.lbl.r{display:none}
-
-/* BENTO */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(260px,auto);gap:16px}
-.card{position:relative;padding:28px;overflow:hidden;display:flex;flex-direction:column;gap:12px;border-radius:var(--r-lg)}
-.card::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:radial-gradient(360px circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(232,163,61,.55),transparent 45%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  opacity:0;transition:opacity 200ms var(--ease);
-}
-.card::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(420px circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(212,67,44,.07),transparent 50%);
-  opacity:0;transition:opacity 200ms var(--ease);
-}
-.card:hover::before,.card:hover::after{opacity:1}
-.card > *{position:relative;z-index:1}
-.card p{font-size:.98rem}
-.card .demo{margin-top:auto;padding-top:12px}
-.c-a{grid-column:span 4;grid-row:span 2}
-.c-b{grid-column:span 2}
-.c-d{grid-column:span 2}
-.c-c{grid-column:span 3}
-.c-e{grid-column:span 3}
-.c-a .demo{flex:1;display:flex;flex-direction:column}
-.c-a .product{flex:1;aspect-ratio:auto;min-height:240px}
-
-
-/* Switch */
-.switch-row{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--text)}
-.switch{position:relative;width:46px;height:28px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.06);cursor:pointer;flex:none;padding:0;transition:background-color 200ms var(--ease),transform 100ms var(--ease)}
-.switch:active{transform:scale(.97)}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform 220ms var(--ease)}
-.switch[aria-checked="true"]{background:var(--pimenton);border-color:transparent}
-.switch[aria-checked="true"]::after{transform:translateX(18px)}
-.switch-row .off,.switch-row .on{transition:color 200ms var(--ease)}
-.switch-row .off{color:var(--text)}.switch-row .on{color:var(--faint)}
-.is-on .switch-row .off{color:var(--faint)}.is-on .switch-row .on{color:var(--text)}
-
-/* Card A: producto */
-.product{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#1a1512}
-.product svg{width:100%;height:100%}
-.product .p-before,.product .p-after{position:absolute;inset:0;transition:opacity 220ms var(--ease),filter 220ms var(--ease)}
-.product .p-before svg{filter:saturate(.5) brightness(.65) contrast(.85) blur(.5px)}
-.product .p-after{opacity:0;filter:blur(4px)}
-.is-on .product .p-after{opacity:1;filter:blur(0)}
-.is-on .product .p-before{opacity:0}
-.product .ai-tag{top:12px;right:12px;opacity:0;transition:opacity 200ms var(--ease)}
-.is-on .product .ai-tag{opacity:1}
-
-/* Card B: selector */
-.select-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);box-shadow:var(--inner);color:var(--text);cursor:pointer;transition:transform 100ms var(--ease),background-color 150ms var(--ease)}
-.select-btn:hover{background:rgba(255,255,255,.07)}
-.select-btn:active{transform:scale(.97)}
-.select-btn svg{width:16px;height:16px;color:var(--faint)}
-.taller-out{margin-top:12px;padding:14px;border-radius:12px;background:rgba(58,154,142,.08);border:1px solid rgba(58,154,142,.22);font-size:.92rem;color:var(--text);min-height:88px;display:grid;gap:10px;align-content:start}
-.taller-out.none{background:rgba(255,255,255,.03);border-color:var(--line)}
-.taller-out small{color:var(--muted)}
-.taller-out a{justify-self:start}
-.pop.list{max-height:280px;overflow:auto}
-
-/* Card D: etiqueta */
-.post{position:relative;border-radius:14px;overflow:hidden;height:110px;border:1px solid var(--line);background:linear-gradient(135deg,#3B2A22,#1D1714)}
-.post svg{width:100%;height:100%}
-.post .ai-tag{top:10px;right:10px;transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
-.c-d:not(.is-on) .post .ai-tag{opacity:0;transform:scale(.96)}
-.checks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:.88rem;color:var(--text)}
-.checks li{display:flex;gap:8px;align-items:center}
-.checks svg{width:16px;height:16px;color:var(--ok)}
-
-/* Card C: año */
-.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.month{height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-size:.82rem;cursor:pointer;transition:transform 100ms var(--ease),background-color 150ms var(--ease),color 150ms var(--ease),border-color 150ms var(--ease)}
-.month:hover{color:var(--text);background:rgba(255,255,255,.06)}
-.month:active{transform:scale(.97)}
-.month[aria-pressed="true"]{background:var(--pimenton-soft);border-color:rgba(212,67,44,.5);color:var(--text)}
-.season{margin-top:14px;display:grid;gap:8px}
-.season b{color:var(--text);font-weight:550}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--text);background:rgba(255,255,255,.03)}
-
-/* Card E: mapa */
-.map{width:100%;height:auto;border-radius:var(--r-md);background:rgba(255,255,255,.02);border:1px solid var(--line)}
-.map .town{cursor:pointer}
-.map .town circle.dot{fill:var(--muted);transition:fill 150ms var(--ease),r 150ms var(--ease)}
-.map .town circle.hit{fill:transparent}
-.map .town:hover circle.dot,.map .town:focus-visible circle.dot,.map .town.sel circle.dot{fill:var(--pimenton);r:6}
-.map .town:focus-visible{outline:none}
-.map-out{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:.92rem;color:var(--text);flex-wrap:wrap}
-.map-out small{color:var(--faint)}
-
-/* PASOS */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.step{padding:28px;border-radius:var(--r-lg);display:grid;gap:10px;align-content:start}
-.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;font-weight:600;color:var(--text);border:1px solid var(--line-strong);background:rgba(255,255,255,.04);margin-bottom:8px}
-.step:nth-child(2) .n{border-color:rgba(212,67,44,.5);background:var(--pimenton-soft)}
-
-/* PRECIOS */
-.prices{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;align-items:stretch}
-.price{padding:28px;border-radius:var(--r-lg);display:flex;flex-direction:column;gap:14px}
-.price .amount{display:flex;align-items:baseline;gap:6px;color:var(--text)}
-.price .amount small{color:var(--faint);font-size:.88rem}
-.price .amount strong{font-size:2.4rem;font-weight:600;letter-spacing:-.03em;line-height:1}
-.price ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.95rem}
-.price li{display:flex;gap:10px;align-items:flex-start}
-.price li svg{width:17px;height:17px;flex:none;margin-top:4px;color:var(--garganta)}
-.price .btn{margin-top:auto;width:100%}
-.price.feature{position:relative}
-.price.feature.glass{background:linear-gradient(180deg,rgba(212,67,44,.10),rgba(20,20,24,.65) 45%)}
-.variants{display:grid;gap:8px;font-size:.92rem}
-.variants div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-.variants b{color:var(--text);font-weight:550}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);position:relative}
-.seg button{position:relative;z-index:1;height:36px;border:0;background:none;border-radius:9px;cursor:pointer;font-size:.88rem;color:var(--muted);transition:color 150ms var(--ease),transform 100ms var(--ease)}
-.seg button:active{transform:scale(.97)}
-.seg button[aria-pressed="true"]{color:var(--text)}
-.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:9px;background:rgba(255,255,255,.1);box-shadow:var(--inner);transition:transform 220ms var(--ease)}
-.tier-desc{font-size:.92rem;min-height:3.2em}
-.price-note{display:flex;align-items:center;gap:8px;margin-top:20px;font-size:.88rem;color:var(--faint)}
-.info-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);cursor:pointer;padding:4px 6px;border-radius:8px;transition:color 150ms var(--ease),transform 100ms var(--ease)}
-.info-btn:hover{color:var(--text)}
-.info-btn:active{transform:scale(.97)}
-.info-btn svg{width:16px;height:16px}
-
-/* TESTIMONIOS */
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.quote{
-  position:relative;padding:30px;border-radius:var(--r-lg);display:flex;flex-direction:column;gap:22px;
-  background:radial-gradient(120% 120% at 0% 0%,rgba(255,255,255,.05),rgba(255,255,255,.015));
-  border:1px solid transparent;
-  -webkit-mask-image:radial-gradient(140% 140% at 50% 0%,#000 60%,rgba(0,0,0,.55));
-          mask-image:radial-gradient(140% 140% at 50% 0%,#000 60%,rgba(0,0,0,.55));
-  box-shadow:var(--inner),0 0 0 1px rgba(255,255,255,.06);
-}
-.quote blockquote{margin:0;color:var(--text);font-size:1.05rem;line-height:1.55;letter-spacing:-.01em}
-.quote footer{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:.9rem}
-.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:var(--text);background:linear-gradient(135deg,rgba(212,67,44,.5),rgba(58,154,142,.5))}
-.quote footer b{display:block;color:var(--text);font-weight:550}
-.example{position:absolute;top:16px;right:16px;font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px dashed rgba(232,163,61,.6);color:var(--ambar)}
-
-/* FAQ */
-.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start}
-.faq-list{display:grid;gap:10px}
-details{border-radius:var(--r-md);padding:0 22px;background:var(--surface-solid);border:1px solid var(--line);box-shadow:var(--inner);transition:border-color 200ms var(--ease)}
-details[open]{border-color:var(--line-strong)}
-summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--text);font-weight:550}
-summary::-webkit-details-marker{display:none}
-summary svg{width:18px;height:18px;flex:none;color:var(--faint);transition:transform 200ms var(--ease)}
-details[open] summary svg{transform:rotate(45deg)}
-details p{padding-bottom:20px;font-size:.98rem}
-details[open] p{animation:reveal 220ms var(--ease)}
-@keyframes reveal{from{opacity:0;transform:translateY(-4px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
-
-/* CTA FINAL */
-.final{padding:72px 48px;border-radius:32px;text-align:center;display:grid;justify-items:center;gap:18px;position:relative;overflow:hidden}
-.final::before{content:"";position:absolute;inset:auto 10% -60% 10%;height:120%;background:radial-gradient(closest-side,rgba(212,67,44,.18),transparent);pointer-events:none}
-.final > *{position:relative}
-.final h2{max-width:18ch}
-.final p{margin-inline:auto}
-.contact-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
-
-/* FOOTER */
-.footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:112px}
-.footer-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
-.footer nav{display:grid;grid-template-columns:repeat(2,auto);gap:8px 40px;font-size:.92rem}
-.footer nav a{color:var(--muted);transition:color 150ms var(--ease)}
-.footer nav a:hover{color:var(--text)}
-.footer .claim{color:var(--text);font-weight:550;margin-top:12px}
-.status{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:7px 14px;border-radius:999px;font-size:.86rem;color:var(--text);border:1px solid var(--line);background:rgba(74,222,128,.05)}
-.pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:ping 2s var(--ease) infinite}
-@keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.6);opacity:0}}
-.legal{margin-top:40px;font-size:.82rem;color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-/* Entrada del hero: un solo momento orquestado */
-.in{opacity:0;transform:translateY(8px);filter:blur(4px);animation:enter 240ms var(--ease) forwards}
-.in.d1{animation-delay:60ms}.in.d2{animation-delay:120ms}.in.d3{animation-delay:180ms}.in.d4{animation-delay:240ms}
-@keyframes enter{to{opacity:1;transform:none;filter:blur(0)}}
-
-/* Responsive */
-@media (max-width:980px){
-  .bento{grid-template-columns:repeat(2,1fr)}
-  .c-a{grid-column:span 2;grid-row:auto}
-  .c-b,.c-d{grid-column:span 1}
-  .c-c,.c-e{grid-column:span 2}
-  .prices{grid-template-columns:1fr 1fr}
-  .price.feature{grid-column:span 2}
-  .stage{grid-template-columns:1fr;justify-items:center;gap:24px}
-  .stage-note,.stage-note.right{text-align:center;justify-items:center}
-  .stage-note.left{order:2}.stage-note.right{order:3}
-  .faq{grid-template-columns:1fr;gap:24px}
-}
-@media (max-width:720px){
-  body{font-size:16px}
-  section{padding-block:80px}
-  .nav-links,.nav .btn-sm{display:none}
-  .menu-btn{display:inline-flex}
-  .nav{gap:10px;padding:6px 6px 6px 16px}
-  .hero{padding-top:132px}
-  .bento,.steps,.quotes,.prices{grid-template-columns:1fr}
-  .c-a,.c-b,.c-c,.c-d,.c-e,.price.feature{grid-column:auto}
-  .months{grid-template-columns:repeat(4,1fr)}
-  .phone{width:260px}
-  .final{padding:56px 22px}
-  .cta-bar .btn{width:100%}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}
-  .in{opacity:1;transform:none;filter:none}
-}
-</style>
+<title>Pablo Martín · IAestudios · Herramientas para negocios de La Vera</title>
+<meta name="description" content="Entiendo cómo trabajas, monto la herramienta y te enseño a usarla. Pablo Martín, desde Losar de la Vera, para autónomos y pequeños negocios.">
+<meta name="theme-color" content="#F3EEE4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Pablo Martín · IAestudios">
+<meta property="og:description" content="Entiendo cómo trabajas, monto la herramienta y te enseño a usarla. Desde Losar de la Vera.">
+<meta property="og:url" content="https://iaestudios.es/">
+<link rel="canonical" href="https://iaestudios.es/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3EEE4'/%3E%3Ctext x='5' y='25' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%231C1A17'%3EP%3C/text%3E%3Ccircle cx='25' cy='23' r='3' fill='%23A63A24'/%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
 
-<div class="aurora" aria-hidden="true"></div>
-
-<!-- ===================== HEADER ===================== -->
-<header class="header">
-  <nav class="nav glass" aria-label="Principal">
-    <a href="#top" class="logo" aria-label="IAestudios.es, inicio">
-      <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="6" stroke="#FAF6F1" stroke-width="1.5"/>
-        <circle cx="12" cy="12" r="4" fill="#D4432C"/>
-      </svg>
-      <span>IAestudios<em>.es</em></span>
-    </a>
-    <div class="nav-links">
-      <a href="#estudio">Estudio Virtual</a>
-      <a href="#talleres">Talleres</a>
-      <a href="#precios">Precios</a>
-    </div>
-    <a href="#contacto" class="btn btn-solid btn-sm">Pide tu diagnóstico</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuPop"><span data-icon="menu"></span></button>
-  </nav>
+<header class="cabecera">
+  <div class="ancho">
+    <a class="marca" href="./" aria-label="Pablo Martín, IAestudios, inicio"><span>Pablo Martín<i>.</i></span> <small>IAestudios</small></a>
+    <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#problemas">Qué te pasa</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#como">Cómo trabajo</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
 </header>
-<div class="pop glass" id="menuPop" role="menu" aria-label="Menú">
-  <a href="#estudio" role="menuitem">Estudio Virtual</a>
-  <a href="#talleres" role="menuitem">Talleres</a>
-  <a href="#precios" role="menuitem">Precios</a>
-  <a href="#contacto" role="menuitem">Pide tu diagnóstico</a>
-</div>
 
-<main id="top">
+<main id="contenido">
 
-<!-- ===================== HERO ===================== -->
-<section class="hero">
-  <div class="wrap">
-    <div class="pill glass in"><i><span data-icon="map-pin"></span></i>IA para negocios de La Vera</div>
-    <h1 class="in d1">Te enseñamos a hacerlo, o te lo hacemos</h1>
-    <p class="lead in d2">Talleres gratis en tu pueblo y contenido de aspecto profesional grabado con tu móvil. Para casas rurales, bares, comercios y productores con poco tiempo.</p>
-    <div class="cta-bar in d3">
-      <a href="#talleres" class="btn btn-primary"><span class="shine" aria-hidden="true"></span>Apúntate al próximo taller gratis</a>
-      <a href="#contacto" class="btn btn-ghost">Reserva 15 minutos de diagnóstico</a>
+<!-- ============ 1. PORTADA ============ -->
+<section class="portada" aria-labelledby="titular">
+  <i class="registro izq" aria-hidden="true"></i><i class="registro der" aria-hidden="true"></i>
+  <div class="ancho reticula">
+    <p class="lugar entra">Losar de la Vera<br>Cáceres</p>
+    <h1 id="titular" class="entra d1">Entiendo cómo trabajas, monto la herramienta y te enseño a usarla.</h1>
+    <p class="frase entra d2">Para autónomos y pequeños negocios de La Vera. Primero el problema; la inteligencia artificial, solo si ayuda.</p>
+    <div class="acciones entra d3">
+      <a class="boton" href="https://wa.me/34657534264?text=Hola%2C%20Pablo.%20Te%20escribo%20desde%20tu%20web%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+        Cuéntame tu problema
+      </a>
+      <span class="nota">Por WhatsApp. Te contesto yo.</span>
     </div>
-    <div class="trust in d3">
-      <span><span data-icon="home"></span>Somos de La Vera</span>
-      <span><span data-icon="check"></span>Sin compromiso</span>
-      <span><span data-icon="sparkle"></span>Siempre avisamos de lo que está hecho con IA</span>
-    </div>
+  </div>
+</section>
 
-    <div class="stage in d4" id="estudio">
-      <div class="stage-note left">
-        <b>Lo que grabas tú</b>
-        <span>Con el móvil, entre cliente y cliente, con la luz que haya.</span>
-      </div>
-
-      <div class="phone">
-        <div class="screen" id="split" style="--split:35%">
-          <div class="layer before"><svg viewBox="0 0 270 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#room"/></svg></div>
-          <div class="layer after">
-            <svg viewBox="0 0 270 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#room"/></svg>
-            <span class="ai-tag">Hecho con IA</span>
-            <p class="sub">Este finde, la garganta te espera</p>
-            <div class="reel-ui"><i></i>Casa rural · Losar</div>
-          </div>
-          <span class="lbl l">Móvil</span>
-          <input class="split-range" id="splitRange" type="range" min="0" max="100" value="35" aria-label="Comparar grabación con móvil y resultado IAestudios">
-          <div class="split-line"><span class="split-knob"><span data-icon="arrows"></span></span></div>
+<!-- ============ 2. PROBLEMAS ============ -->
+<section class="pliego" id="problemas" aria-labelledby="t-problemas">
+  <div class="ancho reticula">
+    <p class="folio" aria-hidden="true">01<small>Qué te pasa</small></p>
+    <div class="cuerpo">
+      <h2 class="titulo-seccion" id="t-problemas">¿Cuál de estas te suena?</h2>
+      <p class="entradilla">Elige la que más se parezca a lo tuyo y te digo cómo lo resolvería.</p>
+      <ul class="problemas">
+        <li><a class="problema" href="#servicio-1">«Quien me busca en internet no encuentra bien mis datos»</a></li>
+        <li><a class="problema" href="#servicio-2">«Tengo una idea y no sé por dónde empezar»</a></li>
+        <li><a class="problema" href="#servicio-3">«Tengo papeles, mensajes y carpetas por todas partes»</a></li>
+        <li><a class="problema" href="#servicio-4">«Pierdo horas transcribiendo, clasificando o resumiendo»</a></li>
+        <li><a class="problema" href="#servicio-5">«Quiero aprender a hacerlo yo»</a></li>
+      </ul>
+      <div class="respuesta" id="respuesta" aria-live="polite" hidden>
+        <span class="etiqueta">Esto encaja con</span>
+        <h3 data-r-nombre></h3>
+        <p><b>Te llevas:</b> <span data-r-llevas></span></p>
+        <div class="acciones">
+          <a class="boton" data-r-wa href="https://wa.me/34657534264" target="_blank" rel="noopener">Cuéntamelo por WhatsApp</a>
+          <a data-r-ver href="#servicios">Ver cómo lo hago</a>
         </div>
-      </div>
-
-      <div class="stage-note right">
-        <b>Lo que publicas</b>
-        <span>Misma persona, mismo sitio. Luz, fondo, sonido y subtítulos de estudio.</span>
-        <small>Arrastra para comparar · Ilustración de ejemplo</small>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== BENTO ===================== -->
-<section id="servicios" style="padding-top:64px">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Lo que hacemos por tu negocio</h2>
-      <p>Para quien quiere aprender y para quien no tiene ni un minuto. Tú decides cuánto haces y cuánto nos dejas.</p>
-    </div>
+<!-- ============ 3. SERVICIOS ============ -->
+<section class="pliego" id="servicios" aria-labelledby="t-servicios">
+  <div class="ancho reticula">
+    <p class="folio" aria-hidden="true">02<small>Servicios</small></p>
+    <div class="cuerpo">
+      <h2 class="titulo-seccion" id="t-servicios">Lo que hago</h2>
+      <p class="entradilla">Cinco formas de ayudarte. Todas empiezan igual: entendiendo cómo trabajas.</p>
 
-    <div class="bento">
-      <!-- A -->
-      <article class="card surface c-a spot" id="cardA">
-        <h3>Del móvil al plató</h3>
-        <p>Te grabas con el móvil y lo dejamos como si fuera de estudio. Sigues siendo tú, con tu cara y tu voz. Sin avatares.</p>
-        <div class="demo">
-          <div class="product" aria-hidden="true">
-            <div class="p-before"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><use href="#tin-before"/></svg></div>
-            <div class="p-after"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><use href="#tin-after"/></svg></div>
-            <span class="ai-tag">Hecho con IA · IAestudios</span>
+      <div class="servicios" style="margin-top:26px">
+        <article class="servicio" id="servicio-1">
+          <header><span aria-hidden="true">1</span><h3>Que te encuentren bien</h3></header>
+          <div class="tres">
+            <div><span class="etiqueta">Te pasa esto</span>Tu información en internet está incompleta o desordenada.</div>
+            <div><span class="etiqueta">Hago esto</span>Reviso tu ficha de Google, tu web y tus datos de contacto.</div>
+            <div><span class="etiqueta">Te llevas esto</span><span data-llevas>Una lista de fallos ordenada por importancia, la ficha en orden y, si hace falta, una web o una carta sencillas.</span></div>
           </div>
-          <div class="switch-row" style="margin-top:16px">
-            <span class="off">Grabado con móvil</span>
-            <button class="switch" role="switch" aria-checked="false" aria-label="Ver resultado IAestudios" data-target="cardA"></button>
-            <span class="on">Resultado IAestudios</span>
+        </article>
+
+        <article class="servicio" id="servicio-2">
+          <header><span aria-hidden="true">2</span><h3>De la idea a algo que puedes probar</h3></header>
+          <div class="tres">
+            <div><span class="etiqueta">Te pasa esto</span>Tienes una idea y no sabes por dónde empezar.</div>
+            <div><span class="etiqueta">Hago esto</span>Te entrevisto, recortamos la idea a lo esencial y hago un prototipo.</div>
+            <div><span class="etiqueta">Te llevas esto</span><span data-llevas>Una primera versión que puedes probar y sobre la que decidir.</span></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- B -->
-      <article class="card surface c-b spot" id="talleres">
-        <h3>Talleres gratis en tu pueblo</h3>
-        <p>Dos horas prácticas para usar la IA en tu negocio. Sales con ejemplos tuyos, no con teoría.</p>
-        <div class="demo">
-          <button class="select-btn" id="townBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="townPop">
-            <span id="townLabel">Elige tu pueblo</span><span data-icon="chevron"></span>
-          </button>
-          <div class="taller-out none" id="tallerOut" aria-live="polite"><small>Elige tu pueblo y te decimos cuándo es el próximo taller.</small></div>
-        </div>
-      </article>
-
-      <!-- D -->
-      <article class="card surface c-d spot is-on" id="cardD">
-        <h3>Sin trampas ni sorpresas</h3>
-        <p>Etiquetamos todo lo hecho con IA y firmas tu consentimiento de imagen antes de empezar.</p>
-        <div class="demo">
-          <div class="post" aria-hidden="true"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><use href="#post"/></svg><span class="ai-tag">Hecho con IA · IAestudios</span></div>
-          <div class="switch-row" style="margin-top:12px">
-            <button class="switch" role="switch" aria-checked="true" aria-label="Ver etiqueta de contenido hecho con IA" data-target="cardD"></button>
-            <span class="on" style="color:var(--text)">Ver etiqueta</span>
+        <article class="servicio" id="servicio-3">
+          <header><span aria-hidden="true">3</span><h3>Orden en el papeleo y los procesos</h3></header>
+          <div class="tres">
+            <div><span class="etiqueta">Te pasa esto</span>Tu información está repartida entre papeles, mensajes y carpetas.</div>
+            <div><span class="etiqueta">Hago esto</span>Estudio cómo trabajas y ordeno el recorrido de la información.</div>
+            <div><span class="etiqueta">Te llevas esto</span><span data-llevas>Una forma de trabajar ordenada y explicada por escrito.</span></div>
           </div>
-          <ul class="checks">
-            <li><span data-icon="check"></span>Consentimiento de imagen firmado</li>
-            <li><span data-icon="check"></span>Lo revisas tú antes de publicar</li>
-          </ul>
-        </div>
-      </article>
+        </article>
 
-      <!-- C -->
-      <article class="card surface c-c spot">
-        <h3>Contenido todo el año</h3>
-        <p>Con una sesión al mes tienes reels, fotos y textos listos para cada temporada.</p>
-        <div class="demo">
-          <div class="months" id="months" role="group" aria-label="Meses del año"></div>
-          <div class="season" id="season" aria-live="polite"></div>
-        </div>
-      </article>
+        <article class="servicio" id="servicio-4">
+          <header><span aria-hidden="true">4</span><h3>Tareas repetitivas con IA</h3></header>
+          <div class="tres">
+            <div><span class="etiqueta">Te pasa esto</span>Pierdes horas transcribiendo, clasificando o resumiendo.</div>
+            <div><span class="etiqueta">Hago esto</span>Preparo una automatización a tu medida y la probamos primero con pocos casos.</div>
+            <div><span class="etiqueta">Te llevas esto</span><span data-llevas>La herramienta, sus instrucciones y una explicación clara de lo que no hace bien.</span></div>
+          </div>
+        </article>
 
-      <!-- E -->
-      <article class="card surface c-e spot">
-        <h3>Somos de aquí</h3>
-        <p>No somos una web de fuera. Conocemos la comarca, vamos a tu negocio y cogemos el teléfono.</p>
-        <div class="demo">
-          <svg class="map" id="map" viewBox="0 0 600 210" role="group" aria-label="Pueblos de La Vera">
-            <path d="M0 70 L40 52 L80 60 L120 34 L160 48 L210 22 L250 38 L300 14 L345 30 L390 18 L440 36 L490 24 L540 44 L600 34 L600 0 L0 0Z" fill="rgba(255,255,255,.035)"/>
-            <path d="M0 70 L40 52 L80 60 L120 34 L160 48 L210 22 L250 38 L300 14 L345 30 L390 18 L440 36 L490 24 L540 44 L600 34" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>
-            <text x="560" y="22" fill="#78716C" font-size="11" text-anchor="end">Sierra de Gredos</text>
-            <path d="M0 196 C100 184 180 204 300 190 S480 178 600 192" fill="none" stroke="#3A9A8E" stroke-opacity=".6" stroke-width="2"/>
-            <text x="590" y="178" fill="#3A9A8E" fill-opacity=".8" font-size="11" text-anchor="end">Río Tiétar</text>
-            <g id="towns"></g>
-          </svg>
-          <div class="map-out"><span id="mapOut">¿Dónde está tu negocio?</span><a href="#contacto" class="btn btn-ghost btn-sm">Pide que te visitemos</a></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== PASOS ===================== -->
-<section id="como">
-  <div class="wrap">
-    <div class="section-head"><h2>Cómo trabajamos</h2></div>
-    <ol class="steps" style="list-style:none;margin:0;padding:0">
-      <li class="step surface"><span class="n">1</span><h3>Empieza gratis</h3><p>Ven a un taller en tu pueblo o reserva 15 minutos de diagnóstico. Vemos qué te sirve y qué no.</p></li>
-      <li class="step surface"><span class="n">2</span><h3>Tú eliges</h3><p>Te lo hacemos con el Estudio Virtual, o te enseñamos a hacerlo a ti. También puedes combinar las dos cosas.</p></li>
-      <li class="step surface"><span class="n">3</span><h3>Contenido cada mes</h3><p>Con Tu Estudio, una sesión al mes y entre 8 y 12 piezas listas para publicar.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ===================== PRECIOS ===================== -->
-<!-- Precios orientativos (estimación 27/11/2026, sin validar con clientes). IVA no incluido. -->
-<section id="precios">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Precios claros, sin letra pequeña</h2>
-      <p>Empieza por lo que necesites. Puedes pasar de un servicio a otro cuando quieras.</p>
-    </div>
-
-    <div class="prices">
-      <article class="price surface">
-        <h3>Diagnóstico IA</h3>
-        <p>Te decimos dónde la IA te ahorra tiempo o te trae clientes, y dónde no.</p>
-        <div class="amount"><small>desde</small><strong>180 €</strong></div>
-        <ul>
-          <li><span data-icon="check"></span>Visita a tu negocio o videollamada</li>
-          <li><span data-icon="check"></span>Revisión de tus redes, tu web y tu ficha de Google</li>
-          <li><span data-icon="check"></span>Plan escrito con 3 a 5 acciones concretas</li>
-          <li><span data-icon="check"></span>Se descuenta si después contratas Estudio Virtual o Tu Estudio</li>
-        </ul>
-        <a href="#contacto" class="btn btn-ghost">Pide tu diagnóstico</a>
-      </article>
-
-      <article class="price surface">
-        <h3>Estudio Virtual</h3>
-        <p>Una grabación con tu móvil convertida en contenido con aspecto de estudio.</p>
-        <div class="variants">
-          <div><span>Pack Reels · 4 reels con subtítulos</span><b>desde 290 €</b></div>
-          <div><span>Vídeo de marca · 1–2 min + 3 cortes</span><b>desde 690 €</b></div>
-        </div>
-        <ul>
-          <li><span data-icon="check"></span>Guion sencillo para grabarte sin agobios</li>
-          <li><span data-icon="check"></span>Fondo, luz y sonido de aspecto profesional</li>
-          <li><span data-icon="check"></span>Etiqueta “Hecho con IA” y consentimiento de imagen</li>
-        </ul>
-        <a href="#contacto" class="btn btn-ghost">Pide presupuesto</a>
-      </article>
-
-      <article class="price glass feature">
-        <h3>Tu Estudio · suscripción mensual</h3>
-        <div class="seg" id="seg" role="group" aria-label="Nivel de suscripción">
-          <span class="thumb" aria-hidden="true"></span>
-          <button type="button" aria-pressed="true" data-i="0">Esencial</button>
-          <button type="button" aria-pressed="false" data-i="1">Temporada</button>
-          <button type="button" aria-pressed="false" data-i="2">Completo</button>
-        </div>
-        <div class="amount"><strong id="tierPrice">149 €</strong><small>/mes</small></div>
-        <p class="tier-desc" id="tierDesc"></p>
-        <ul id="tierList"></ul>
-        <a href="#contacto" class="btn btn-primary"><span class="shine" aria-hidden="true"></span>Quiero Tu Estudio</a>
-      </article>
-    </div>
-
-    <div class="price-note">
-      Precios orientativos, IVA no incluido.
-      <button class="info-btn" id="infoBtn" aria-expanded="false" aria-controls="infoPop"><span data-icon="info"></span>Cómo calculamos el precio</button>
-    </div>
-    <div class="pop glass" id="infoPop" role="dialog" aria-label="Sobre los precios">
-      <p>Cada negocio es distinto. Te confirmamos el precio por escrito, según lo que necesites, antes de empezar. Sin compromiso.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== TESTIMONIOS (EJEMPLOS) ===================== -->
-<!-- Sustituir por testimonios reales con permiso firmado antes de publicar. -->
-<section id="testimonios">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Negocios como el tuyo</h2>
-      <p>Así es como queremos que hablen de nosotros. Estos textos son ejemplos mientras reunimos los primeros casos reales de la comarca.</p>
-    </div>
-    <div class="quotes">
-      <figure class="quote" style="margin:0">
-        <span class="example">Ejemplo</span>
-        <blockquote>“Pensaba que la IA era cosa de empresas grandes. Grabé con el móvil entre desayuno y desayuno, y los vídeos de la casa quedaron estupendos. Y se nota que soy yo.”</blockquote>
-        <footer><span class="avatar" aria-hidden="true">M</span><span><b>Mercedes</b>Casa rural, Losar de la Vera</span></footer>
-      </figure>
-      <figure class="quote" style="margin:0">
-        <span class="example">Ejemplo</span>
-        <blockquote>“Me convenció el taller en el pueblo. Nada de humo: salí sabiendo preparar las fichas de mi pimentón para la tienda online en diez minutos.”</blockquote>
-        <footer><span class="avatar" aria-hidden="true">J</span><span><b>Julián</b>Productor de pimentón, Jaraíz de la Vera</span></footer>
-      </figure>
-      <figure class="quote" style="margin:0">
-        <span class="example">Ejemplo</span>
-        <blockquote>“En el bar no tengo tiempo para redes. Ahora grabamos una mañana al mes y tengo contenido para todo el mes, fiestas incluidas.”</blockquote>
-        <footer><span class="avatar" aria-hidden="true">R</span><span><b>Rocío</b>Bar-restaurante, Jarandilla de la Vera</span></footer>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== FAQ ===================== -->
-<section id="faq">
-  <div class="wrap faq">
-    <div class="section-head" style="margin:0">
-      <h2>Lo que nos preguntan</h2>
-      <p>Si tu duda no está aquí, escríbenos. Contestamos nosotros, no un robot.</p>
-    </div>
-    <div class="faq-list">
-      <details><summary>¿Necesito saber de tecnología?<span data-icon="plus"></span></summary><p>No. Si sabes grabar un vídeo con el móvil, es suficiente. Lo demás te lo explicamos con calma o lo hacemos nosotros.</p></details>
-      <details><summary>¿Es legal? ¿Se nota que es IA?<span data-icon="plus"></span></summary><p>Trabajamos dentro de la normativa y no escondemos nada. Todo lo hecho con IA va etiquetado y firmas un consentimiento de uso de tu imagen. Preferimos que tus clientes lo sepan.</p></details>
-      <details><summary>¿Sigo siendo yo en el vídeo?<span data-icon="plus"></span></summary><p>Sí. No es un avatar ni una voz inventada. Eres tú, grabado por ti. Mejoramos el fondo, la luz y el sonido, y nunca te hacemos decir algo que no has dicho.</p></details>
-      <details><summary>¿Hay ayudas?<span data-icon="plus"></span></summary><p>La Junta de Extremadura ha tenido ayudas para que las pymes implanten IA y ha anunciado nuevas convocatorias. No podemos prometerte que te correspondan, pero te avisamos cuando abran y te explicamos los requisitos.</p></details>
-      <details><summary>¿Y si no tengo tiempo?<span data-icon="plus"></span></summary><p>Para eso estamos. Una sesión al mes, cuando te venga bien, y del resto nos encargamos nosotros.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CTA FINAL ===================== -->
-<section id="contacto" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="final glass">
-      <h2>Empieza con 15 minutos, sin compromiso</h2>
-      <p class="lead">Cuéntanos cómo es tu negocio y te diremos con honestidad si la IA te puede ayudar. Si no te sirve, también te lo diremos.</p>
-      <div class="contact-row">
-        <a class="btn btn-primary" data-wa="Hola, quiero reservar 15 minutos de diagnóstico para mi negocio." href="#"><span class="shine" aria-hidden="true"></span><span data-icon="message"></span>Reserva por WhatsApp</a>
-        <a class="btn btn-ghost" data-mail href="#"><span data-icon="mail"></span>Escríbenos un email</a>
+        <article class="servicio" id="servicio-5">
+          <header><span aria-hidden="true">5</span><h3>Aprende a usarlo</h3></header>
+          <div class="tres">
+            <div><span class="etiqueta">Te pasa esto</span>Quieres hacerlo tú.</div>
+            <div><span class="etiqueta">Hago esto</span>Sesiones prácticas con tus propios casos.</div>
+            <div><span class="etiqueta">Te llevas esto</span><span data-llevas>Autonomía y guías sencillas para seguir por tu cuenta.</span></div>
+          </div>
+        </article>
       </div>
+
+      <p class="limites">Lo que no hago: no prometo más clientes, ni puestos en Google, ni plazos fijos antes de conocer tu caso. Tampoco doy asesoramiento jurídico, fiscal ni financiero.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CÓMO TRABAJO ============ -->
+<section class="pliego" id="como" aria-labelledby="t-como">
+  <div class="ancho reticula">
+    <p class="folio" aria-hidden="true">03<small>Cómo trabajo</small></p>
+    <div class="cuerpo">
+      <h2 class="titulo-seccion" id="t-como">Cómo trabajo</h2>
+      <ol class="pasos">
+        <li><b>Me cuentas el problema</b><span>Con tus palabras, sin tecnicismos.</span></li>
+        <li><b>Ordeno y compruebo</b><span>Reviso la información y lo que ya tienes.</span></li>
+        <li><b>Te enseño un prototipo</b><span>Algo que puedes ver y tocar.</span></li>
+        <li><b>Lo corregimos</b><span>Juntos, hasta que encaje con tu forma de trabajar.</span></li>
+        <li><b>Aprendes a usarlo</b><span>Para que no dependas de mí.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. TRABAJOS ============ -->
+<section class="pliego" id="trabajos" aria-labelledby="t-trabajos">
+  <div class="ancho reticula">
+    <p class="folio" aria-hidden="true">04<small>Trabajos</small></p>
+    <div class="cuerpo">
+      <h2 class="titulo-seccion" id="t-trabajos">En qué estoy trabajando</h2>
+      <p class="entradilla">Cada trabajo lleva su estado real. Los que son para otras personas van sin nombres.</p>
+
+      <div class="trabajos">
+        <article class="trabajo">
+          <span class="estado">Borrador sin validar</span>
+          <h3>De una conversación a un prototipo en un día</h3>
+          <p>Una red de apoyo entre viajeros de una comunidad privada. Hicimos una entrevista y al día siguiente había un prototipo navegable.</p>
+          <p class="falta">Falta: fotos, formulario, textos legales y validación.</p>
+        </article>
+
+        <article class="trabajo">
+          <span class="estado">Antes del lanzamiento</span>
+          <h3>De las conversaciones con una clienta a su web</h3>
+          <p>La web de una coach. Transcribí nuestras llamadas y contrasté un resumen hecho por otra IA. Tres días después de la primera conversación tenía dos diseños; después vino una ronda de 32 cambios y una tercera versión.</p>
+        </article>
+
+        <article class="trabajo">
+          <span class="estado">En desarrollo</span>
+          <h3>IAestudios</h3>
+          <p>Empezó como academia de IA. Después de revisar 15 negocios de un pueblo, la prioridad pasó a ser «Que te encuentren bien». Aún sin validar con clientes.</p>
+        </article>
+
+        <article class="trabajo">
+          <span class="estado">Proyecto propio en desarrollo</span>
+          <h3>Alohas</h3>
+          <p>Cuidado de alojamientos rurales: limpieza, supervisión y mantenimiento.</p>
+        </article>
+
+        <article class="trabajo">
+          <span class="estado uso">En uso propio</span>
+          <h3>Análisis de vídeos</h3>
+          <p>Una tanda de 256 vídeos procesada en 90 minutos dejó 254 borradores, pendientes de revisar.</p>
+        </article>
+
+        <article class="trabajo">
+          <span class="estado">Piloto</span>
+          <h3>Auditoría web local</h3>
+          <p>Un listado de 348 empresas de un directorio comarcal y una auditoría probada con 5 alojamientos.</p>
+        </article>
+
+        <article class="trabajo">
+          <span class="estado">En pruebas</span>
+          <h3>Asistente para una persona mayor</h3>
+          <p>Con pantalla táctil y voz.</p>
+        </article>
+
+        <article class="trabajo">
+          <span class="estado">En exploración</span>
+          <h3>Ideas en el cuaderno</h3>
+          <p>Carlos V en La Vera (divulgación, con un cómic propuesto), reformas con escaneo LiDAR e IA, y revestimiento de paredes torcidas.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. SOBRE PABLO ============ -->
+<section class="pliego" id="sobre" aria-labelledby="t-sobre">
+  <div class="ancho reticula">
+    <p class="folio" aria-hidden="true">05<small>Sobre mí</small></p>
+    <div class="cuerpo">
+      <h2 class="titulo-seccion" id="t-sobre">Soy Pablo Martín</h2>
+      <div class="sobre sin-foto">
+        <!-- Hueco para la foto real de Pablo: <img class="foto" src="img/pablo.jpg" alt="Pablo Martín" width="640" height="800"> -->
+        <div class="texto">
+          <p>Vivo en Losar de la Vera y llevo más de 25 años en proyectos tecnológicos. Empecé en artes gráficas, preparando imágenes y maquetando para imprenta. De ahí pasé a instalar software en redacciones de periódicos y a formar a quien lo usaba, desde redactores hasta administradores de sistemas.</p>
+          <p>Ese es mi oficio: entender a la persona que usa la herramienta y, a la vez, lo que pasa por debajo. Hoy la herramienta a veces es la inteligencia artificial, pero el trabajo es el mismo: resolver tu problema y que sepas manejarlo.</p>
+
+          <ol class="linea-tiempo" aria-label="Trayectoria">
+            <li><b>1998</b><span>Artes gráficas: preimpresión, color y maquetación. Técnico Especialista en Procesos Gráficos.</span></li>
+            <li><b>2001–2006</b><span>Consultor senior en Protecmedia. Implanté software editorial en periódicos y formé a sus equipos. Instalé la base documental Arcano y ayudé a mejorarla con pruebas y propuestas. Proyectos en España, Alemania, Bélgica, Francia, Portugal, Polonia, Suiza, Estados Unidos, Chile, Colombia y El Salvador.</span></li>
+            <li><b>2006–2009</b><span>Diario ADN: jefe de producción y, después, director técnico en funciones.</span></li>
+            <li><b>2009–2018</b><span>Event Factory Travel: responsable de proyectos informáticos. Con un colaborador, desarrollé sus portales de venta de entradas.</span></li>
+            <li><b>2018</b><span>iWebs.me: consultoría, diseño web e imagen corporativa para pymes y autónomos.</span></li>
+            <li class="hoy"><b>Hoy</b><span>IAestudios, desde Losar de la Vera: lo mismo de siempre, con la IA como una herramienta más.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. PREGUNTAS ============ -->
+<section class="pliego" id="preguntas" aria-labelledby="t-preguntas">
+  <div class="ancho reticula">
+    <p class="folio" aria-hidden="true">06<small>Preguntas</small></p>
+    <div class="cuerpo">
+      <h2 class="titulo-seccion" id="t-preguntas">Lo que suelen preguntarme</h2>
+      <div class="preguntas">
+        <details>
+          <summary>¿Cuánto cuesta?</summary>
+          <div><p>Depende de lo que necesites, así que no pongo precios en la web. Contarme el problema no cuesta nada. Si seguimos adelante, antes de empezar te digo por escrito qué voy a hacer y cuánto cuesta.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué pasa con mis datos?</summary>
+          <div><p>Uso solo la información que hace falta para tu encargo y no publico nada tuyo sin tu permiso. Si para resolverlo conviene usar una herramienta de IA con tus datos, te digo antes cuál y lo decidimos juntos.</p></div>
+        </details>
+        <details>
+          <summary>¿Necesito saber informática?</summary>
+          <div><p>No. Mi trabajo es que la herramienta se adapte a ti, no al revés. Te lo explico con tus casos y con tus palabras, y te dejo guías sencillas.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué papel tiene la IA?</summary>
+          <div><p>El de una herramienta más. A veces es la mejor opción y a veces sobra, porque basta con poner orden o con una hoja de cálculo. Lo que ofrezco no es IA: es que tu problema quede resuelto. Y cuando la uso, te explico también lo que no hace bien.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CONTACTO ============ -->
+<section class="pliego contacto" id="contacto" aria-labelledby="t-contacto">
+  <div class="ancho reticula">
+    <p class="folio" aria-hidden="true">07<small>Contacto</small></p>
+    <div class="cuerpo">
+      <h2 class="titulo-seccion" id="t-contacto">Cuéntame qué te pasa</h2>
+      <p class="entradilla">Escríbeme por WhatsApp con tus palabras. Lo leo yo y te contesto yo.</p>
+      <a class="boton" href="https://wa.me/34657534264?text=Hola%2C%20Pablo.%20Te%20escribo%20desde%20tu%20web%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <p class="nota">Losar de la Vera (Cáceres).</p>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ===================== FOOTER ===================== -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a href="#top" class="logo"><svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="6" stroke="#FAF6F1" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="#D4432C"/></svg><span>IAestudios<em>.es</em></span></a>
-        <p class="claim">IA con los pies en La Vera.</p>
-        <div class="status"><span class="pulse" aria-hidden="true"></span><span id="statusText">Plazas abiertas para los talleres de invierno</span></div>
-      </div>
-      <nav aria-label="Pie de página">
-        <a href="#talleres">Talleres</a>
-        <a href="#">Aviso legal</a>
-        <a href="#estudio">Estudio Virtual</a>
-        <a href="#">Privacidad</a>
-        <a href="#precios">Precios</a>
-        <a href="#">Cookies</a>
-        <a href="#contacto">Contacto</a>
-        <a href="#">Uso de imagen e IA</a>
-      </nav>
-    </div>
-    <div class="legal"><span>© 2026 IAestudios.es</span><span>El contenido generado con IA se etiqueta siempre como tal.</span></div>
+<!-- ============ 9. LEGAL ============ -->
+<footer class="pie">
+  <div class="ancho">
+    <nav aria-label="Legal">
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="cookies.html">Cookies</a>
+    </nav>
+    <span>© <span data-anio>2026</span> Pablo Martín · IAestudios</span>
   </div>
 </footer>
 
-<!-- ===================== ILUSTRACIONES SVG ===================== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B27A"/><stop offset="1" stop-color="#F7D9B0"/></linearGradient>
-    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DCCB"/><stop offset="1" stop-color="#CDB89E"/></linearGradient>
-    <linearGradient id="tinRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E1E12"/><stop offset=".35" stop-color="#D4432C"/><stop offset=".55" stop-color="#E8705A"/><stop offset="1" stop-color="#7A170D"/></linearGradient>
-    <radialGradient id="studio" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#4A2E24"/><stop offset="1" stop-color="#140E0B"/></radialGradient>
-
-    <!-- Habitación de casa rural -->
-    <symbol id="room" viewBox="0 0 270 520">
-      <rect width="270" height="520" fill="url(#wall)"/>
-      <rect x="40" y="80" width="190" height="170" rx="4" fill="#5B3A26"/>
-      <rect x="50" y="90" width="170" height="150" fill="url(#sky)"/>
-      <path d="M50 200 L90 150 L120 175 L160 130 L200 168 L220 150 L220 240 L50 240Z" fill="#6E7F5A"/>
-      <path d="M50 225 L100 195 L150 215 L220 190 L220 240 L50 240Z" fill="#4E6143"/>
-      <rect x="133" y="90" width="4" height="150" fill="#5B3A26"/>
-      <rect x="0" y="330" width="270" height="190" fill="#A57C55"/>
-      <rect x="20" y="300" width="230" height="110" rx="10" fill="#F4EEE4"/>
-      <rect x="20" y="350" width="230" height="70" rx="8" fill="#B3402B"/>
-      <path d="M20 365 H250" stroke="#E8A33D" stroke-width="3" stroke-dasharray="10 6"/>
-      <rect x="40" y="285" width="70" height="30" rx="10" fill="#FFFFFF"/>
-      <rect x="160" y="285" width="70" height="30" rx="10" fill="#FFFFFF"/>
-      <rect x="10" y="420" width="250" height="14" rx="4" fill="#5B3A26"/>
-      <circle cx="225" cy="60" r="14" fill="#FFE7B8" opacity=".8"/>
-    </symbol>
-
-    <!-- Lata de pimentón: antes -->
-    <symbol id="tin-before" viewBox="0 0 640 360">
-      <rect width="640" height="360" fill="#6B5B4E"/>
-      <rect y="230" width="640" height="130" fill="#4A3C31"/>
-      <rect x="60" y="150" width="110" height="90" rx="6" fill="#8B7B6B"/>
-      <rect x="470" y="120" width="90" height="120" rx="8" fill="#7D6E60"/>
-      <g transform="rotate(-4 320 200)">
-        <rect x="255" y="110" width="130" height="150" rx="12" fill="#A3402F"/>
-        <rect x="255" y="150" width="130" height="62" fill="#D9C8A8"/>
-        <text x="320" y="188" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="#5B2318">Pimentón</text>
-        <ellipse cx="320" cy="110" rx="65" ry="12" fill="#8F8F8F"/>
-      </g>
-    </symbol>
-
-    <!-- Lata de pimentón: resultado -->
-    <symbol id="tin-after" viewBox="0 0 640 360">
-      <rect width="640" height="360" fill="url(#studio)"/>
-      <ellipse cx="320" cy="292" rx="170" ry="18" fill="#000" opacity=".45"/>
-      <ellipse cx="320" cy="290" rx="240" ry="40" fill="#2A1C16" opacity=".6"/>
-      <rect x="250" y="100" width="140" height="190" rx="14" fill="url(#tinRed)"/>
-      <rect x="250" y="150" width="140" height="80" fill="#F3E6CC"/>
-      <rect x="250" y="150" width="140" height="80" fill="url(#tinRed)" opacity=".08"/>
-      <text x="320" y="196" text-anchor="middle" font-size="23" font-family="Georgia,serif" fill="#7A1E12">Pimentón</text>
-      <text x="320" y="216" text-anchor="middle" font-size="10" letter-spacing="2" font-family="Georgia,serif" fill="#7A1E12">DE LA VERA</text>
-      <ellipse cx="320" cy="100" rx="70" ry="13" fill="#D8D2C8"/>
-      <ellipse cx="320" cy="98" rx="62" ry="9" fill="#EDE8E0"/>
-      <rect x="270" y="110" width="10" height="170" rx="5" fill="#fff" opacity=".22"/>
-      <circle cx="150" cy="280" r="10" fill="#B3261E"/><circle cx="168" cy="286" r="7" fill="#C8321F"/>
-      <circle cx="480" cy="284" r="9" fill="#B3261E"/>
-      <path d="M140 262 q10 -20 26 -8" stroke="#4E6143" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </symbol>
-
-    <!-- Publicación de ejemplo -->
-    <symbol id="post" viewBox="0 0 300 110">
-      <rect width="300" height="110" fill="#2C211C"/>
-      <circle cx="60" cy="58" r="28" fill="#F3C26B"/>
-      <path d="M0 110 L70 60 L120 90 L180 45 L240 80 L300 55 L300 110Z" fill="#3A9A8E" opacity=".55"/>
-      <path d="M0 110 L90 85 L170 100 L300 80 L300 110Z" fill="#1F5F5B"/>
-    </symbol>
-  </defs>
-</svg>
-
-<script>
-/* ============================================================
-   CONFIG — EDITAR ANTES DE PUBLICAR
-   ============================================================ */
-const CONFIG = {
-  whatsapp: "34657534264",          // Número con prefijo 34, sin espacios ni "+"
-  email: "hola@iaestudios.es",       // Comprobar que el buzón existe
-};
-
-/* Talleres: DATOS DE EJEMPLO. Cambiar fechas y lugares reales. */
-const TALLERES = {
-  "Jaraíz de la Vera":     { fecha: "Jueves 14 de enero, 18:00", lugar: "Casa de Cultura" },
-  "Jarandilla de la Vera": { fecha: "Martes 26 de enero, 18:00", lugar: "Centro cultural" },
-  "Villanueva de la Vera": { fecha: "Jueves 4 de febrero, 18:00", lugar: "Salón municipal" },
-};
-
-/* Pueblos de La Vera (esquema, no a escala). Oeste → este. */
-const PUEBLOS = [
-  ["Pasarón de la Vera",46,140],["Tejeda de Tiétar",72,176],["Garganta la Olla",104,108],
-  ["Jaraíz de la Vera",126,152],["Torremenga",154,140],["Collado de la Vera",178,162],
-  ["Cuacos de Yuste",200,122],["Aldeanueva de la Vera",246,136],["Guijo de Santa Bárbara",276,96],
-  ["Jarandilla de la Vera",304,128],["Losar de la Vera",350,122],["Viandar de la Vera",380,104],
-  ["Talaveruela de la Vera",404,124],["Valverde de la Vera",440,116],["Villanueva de la Vera",484,132],
-  ["Madrigal de la Vera",546,142],
-];
-
-const MESES = [
-  ["Ene","Enero","Jarramplas y matanza",["3 reels","4 fotos","4 textos"]],
-  ["Feb","Febrero","Escapadas de invierno y chimenea",["3 reels","3 fotos","4 textos"]],
-  ["Mar","Marzo","Cerezo en flor",["4 reels","4 fotos","4 textos"]],
-  ["Abr","Abril","Semana Santa",["4 reels","3 fotos","4 textos"]],
-  ["May","Mayo","Primavera y rutas",["3 reels","4 fotos","4 textos"]],
-  ["Jun","Junio","Picota y cereza",["3 reels","5 fotos","4 textos"]],
-  ["Jul","Julio","Gargantas y piscinas naturales",["4 reels","4 fotos","4 textos"]],
-  ["Ago","Agosto","Fiestas de los pueblos",["4 reels","3 fotos","5 textos"]],
-  ["Sep","Septiembre","Vuelta y fines de semana",["3 reels","4 fotos","4 textos"]],
-  ["Oct","Octubre","Pimentón y otoño",["3 reels","5 fotos","4 textos"]],
-  ["Nov","Noviembre","Setas, castañas y puentes",["3 reels","4 fotos","4 textos"]],
-  ["Dic","Diciembre","Navidad y regalos de la tierra",["3 reels","5 fotos","4 textos"]],
-];
-
-/* Precios orientativos (sin validar). IVA no incluido. */
-const NIVELES = [
-  { precio:"149 €", desc:"Para estar presente cada mes sin pensarlo.",
-    items:["1 sesión de grabación al mes","8 piezas: 4 reels y 4 fotos o posts, con sus textos","Calendario de temporada"] },
-  { precio:"249 €", desc:"Para llenar los fines de semana y las fechas fuertes.",
-    items:["1 sesión de grabación al mes","10 piezas: 5 reels, 3 fotos y 2 carruseles","Campañas de cerezo, verano y puentes","Textos para tu ficha de Google y tus reservas"] },
-  { precio:"390 €", desc:"Para quien quiere desentenderse del todo.",
-    items:["1 sesión de grabación al mes","12 piezas: 6 reels, 4 fotos y 2 carruseles","Publicación en tus redes","Resumen mensual de lo que ha funcionado"] },
-];
-
-/* ============================================================
-   ICONOS (estilo Lucide, trazo 1.5 px, sin dependencias)
-   ============================================================ */
-const ICONS = {
-  "menu":'<path d="M4 7h16M4 12h16M4 17h16"/>',
-  "map-pin":'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-  "home":'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>',
-  "check":'<path d="M20 6 9 17l-5-5"/>',
-  "sparkle":'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/>',
-  "arrows":'<path d="m9 7-5 5 5 5M15 7l5 5-5 5"/>',
-  "chevron":'<path d="m6 9 6 6 6-6"/>',
-  "info":'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
-  "plus":'<path d="M12 5v14M5 12h14"/>',
-  "message":'<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z"/>',
-  "mail":'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-};
-document.querySelectorAll("[data-icon]").forEach(el=>{
-  const p = ICONS[el.dataset.icon]; if(!p) return;
-  el.outerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-});
-
-/* Contacto */
-document.querySelectorAll("[data-wa]").forEach(a=>{
-  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(a.dataset.wa)}`;
-  a.target = "_blank"; a.rel = "noopener";
-});
-document.querySelectorAll("[data-mail]").forEach(a=>{ a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Diagnóstico para mi negocio")}`; });
-
-/* Spotlight en tarjetas */
-document.querySelectorAll(".spot").forEach(card=>{
-  card.addEventListener("pointermove",e=>{
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mouse-x",`${e.clientX-r.left}px`);
-    card.style.setProperty("--mouse-y",`${e.clientY-r.top}px`);
-  });
-});
-
-/* Antes / después */
-const split = document.getElementById("split"), range = document.getElementById("splitRange");
-range.addEventListener("input",()=> split.style.setProperty("--split",`${range.value}%`));
-
-/* Interruptores */
-document.querySelectorAll(".switch").forEach(sw=>{
-  sw.addEventListener("click",()=>{
-    const on = sw.getAttribute("aria-checked")!=="true";
-    sw.setAttribute("aria-checked",on);
-    document.getElementById(sw.dataset.target).classList.toggle("is-on",on);
-  });
-});
-
-/* Popovers con origen en el punto de clic */
-let openPop = null;
-function placePop(pop, btn, align="start"){
-  const r = btn.getBoundingClientRect();
-  pop.style.minWidth = Math.max(220, r.width) + "px";
-  pop.classList.add("measuring");
-  const w = pop.offsetWidth, h = pop.offsetHeight, gap = 8;
-  let left = align==="end" ? r.right - w : r.left;
-  left = Math.max(12, Math.min(left, innerWidth - w - 12));
-  let top = r.bottom + gap, below = true;
-  if(top + h > innerHeight - 12){ top = r.top - h - gap; below = false; }
-  pop.style.left = left + "px"; pop.style.top = top + "px";
-  const ox = r.left + r.width/2 - left;
-  pop.style.transformOrigin = `${ox}px ${below ? 0 : h}px`;
-}
-function togglePop(pop, btn, align){
-  if(openPop === pop){ closePop(); return; }
-  closePop();
-  placePop(pop, btn, align);
-  requestAnimationFrame(()=> pop.classList.add("open"));
-  btn.setAttribute("aria-expanded","true");
-  openPop = pop; pop._btn = btn;
-}
-function closePop(){
-  if(!openPop) return;
-  openPop.classList.remove("open");
-  openPop._btn.setAttribute("aria-expanded","false");
-  openPop = null;
-}
-document.addEventListener("click",e=>{
-  if(openPop && !openPop.contains(e.target) && !openPop._btn.contains(e.target)) closePop();
-});
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const b = openPop && openPop._btn; closePop(); b && b.focus(); } });
-addEventListener("scroll",()=>{ if(openPop) placePop(openPop, openPop._btn); },{passive:true});
-
-const menuBtn = document.getElementById("menuBtn"), menuPop = document.getElementById("menuPop");
-menuBtn.addEventListener("click",()=> togglePop(menuPop, menuBtn, "end"));
-menuPop.querySelectorAll("a").forEach(a=> a.addEventListener("click", closePop));
-
-const infoBtn = document.getElementById("infoBtn"), infoPop = document.getElementById("infoPop");
-infoBtn.addEventListener("click",()=> togglePop(infoPop, infoBtn));
-
-/* Talleres: selector de pueblo */
-const townBtn = document.getElementById("townBtn"), townLabel = document.getElementById("townLabel"), tallerOut = document.getElementById("tallerOut");
-const townPop = document.createElement("div");
-townPop.className = "pop glass list"; townPop.id = "townPop"; townPop.setAttribute("role","listbox");
-townPop.innerHTML = PUEBLOS.map(([n])=>`<button class="opt" role="option" aria-selected="false" data-town="${n}">${n}</button>`).join("");
-document.body.appendChild(townPop);
-townBtn.addEventListener("click",()=> togglePop(townPop, townBtn));
-townPop.addEventListener("click",e=>{
-  const b = e.target.closest("[data-town]"); if(!b) return;
-  selectTown(b.dataset.town); closePop(); townBtn.focus();
-});
-function selectTown(name){
-  townLabel.textContent = name;
-  townPop.querySelectorAll(".opt").forEach(o=> o.setAttribute("aria-selected", o.dataset.town===name));
-  const t = TALLERES[name];
-  const msg = t
-    ? `Hola, quiero guardar plaza en el taller de ${name} (${t.fecha}).`
-    : `Hola, avisadme cuando haya un taller en ${name}.`;
-  const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-  tallerOut.classList.toggle("none", !t);
-  tallerOut.innerHTML = t
-    ? `<span><b>Próximo taller:</b> ${t.fecha}</span><small>${t.lugar} · ${name} · Gratis, plazas limitadas</small><a class="btn btn-solid btn-sm" href="${wa}" target="_blank" rel="noopener">Guardar mi plaza</a>`
-    : `<small>Aún no hay taller en ${name}.</small><a class="btn btn-ghost btn-sm" href="${wa}" target="_blank" rel="noopener">Avísame cuando lo haya</a>`;
-  document.querySelectorAll("#towns .town").forEach(g=> g.classList.toggle("sel", g.dataset.town===name));
-}
-
-/* Mapa */
-const towns = document.getElementById("towns"), mapOut = document.getElementById("mapOut");
-const NS = "http://www.w3.org/2000/svg";
-PUEBLOS.forEach(([n,x,y])=>{
-  const g = document.createElementNS(NS,"g");
-  g.setAttribute("class","town"); g.setAttribute("tabindex","0"); g.setAttribute("role","button");
-  g.setAttribute("aria-label",n); g.dataset.town = n;
-  g.innerHTML = `<circle class="hit" cx="${x}" cy="${y}" r="14"/><circle class="dot" cx="${x}" cy="${y}" r="4"/>`;
-  const show = ()=> mapOut.innerHTML = `Te visitamos en <b>${n}</b>`;
-  g.addEventListener("pointerenter",show); g.addEventListener("focus",show);
-  const pick = ()=>{ show(); selectTown(n); };
-  g.addEventListener("click",pick);
-  g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } });
-  towns.appendChild(g);
-});
-
-/* Calendario de temporada */
-const months = document.getElementById("months"), season = document.getElementById("season");
-months.innerHTML = MESES.map(([c],i)=>`<button class="month" type="button" aria-pressed="false" data-i="${i}">${c}</button>`).join("");
-function showMonth(i){
-  months.querySelectorAll(".month").forEach(b=> b.setAttribute("aria-pressed", +b.dataset.i===i));
-  const [,full,tema,piezas] = MESES[i];
-  season.innerHTML = `<span><b>${full}</b> · ${tema}</span><div class="chips">${piezas.map(p=>`<span class="chip">${p}</span>`).join("")}</div>`;
-}
-months.addEventListener("click",e=>{ const b = e.target.closest(".month"); if(b) showMonth(+b.dataset.i); });
-showMonth(new Date().getMonth());
-
-/* Tu Estudio: niveles */
-const seg = document.getElementById("seg"), thumb = seg.querySelector(".thumb");
-const tierPrice = document.getElementById("tierPrice"), tierDesc = document.getElementById("tierDesc"), tierList = document.getElementById("tierList");
-const check = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS.check}</svg>`;
-function showTier(i){
-  seg.querySelectorAll("button").forEach(b=> b.setAttribute("aria-pressed", +b.dataset.i===i));
-  thumb.style.transform = `translateX(${i*100}%)`;
-  const n = NIVELES[i];
-  tierPrice.textContent = n.precio; tierDesc.textContent = n.desc;
-  tierList.innerHTML = n.items.map(t=>`<li>${check}${t}</li>`).join("");
-}
-seg.addEventListener("click",e=>{ const b = e.target.closest("button"); if(b) showTier(+b.dataset.i); });
-showTier(0);
-
-/* Estado del pie */
-const primero = Object.entries(TALLERES)[0];
-if(primero) document.getElementById("statusText").textContent = `Plazas abiertas · próximo taller en ${primero[0].replace(" de la Vera","")}, ${primero[1].fecha.split(",")[0].toLowerCase()}`;
-</script>
+<script src="js/web.js" defer></script>
 </body>
 </html>
