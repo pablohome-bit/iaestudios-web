@@ -174,7 +174,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 .caso[data-estado="despues"] .conmuta .pastilla{transform:translateX(100%)}
 
 .negocio{display:flex;align-items:center;gap:12px;padding:14px;border-radius:10px;background:var(--papel)}
-.negocio .avatar{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--tinta);color:var(--papel);font-family:var(--serif);font-weight:700;font-size:1.1rem}
+.negocio .avatar{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--tinta);color:var(--papel);font-family:var(--serif);font-weight:700;font-size:1.1rem}
+.negocio .avatar .ico{width:24px;height:24px}
+.negocio .avatar.rural{background:#E3ECDD;color:#3F6B45;box-shadow:inset 0 0 0 1px rgba(63,107,69,.25)}
+.negocio .avatar.taller{background:#E1E7EE;color:#2F4A63;box-shadow:inset 0 0 0 1px rgba(47,74,99,.22)}
+.negocio .avatar.coop{background:#F5E0D8;color:#A63A24;box-shadow:inset 0 0 0 1px rgba(166,58,36,.22)}
 .negocio b{display:block;font-size:1rem;letter-spacing:-.01em}
 .negocio span{font-size:.82rem;color:var(--gris)}
 .campos{margin-top:10px}
@@ -379,6 +383,20 @@ html:not(.js) .demo-pestanas{display:none}
 .v-linea{stroke:var(--rojo);stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:0}
 .js .v-linea{stroke-dashoffset:100}
 .js .visto .v-linea{stroke-dashoffset:0;transition:stroke-dashoffset 1400ms var(--ease-in-out) 300ms}
+/* Vista: la web de Alohas, portada en ventana y dos secciones flotando */
+.vista-alohas{height:200px;background:linear-gradient(160deg,#E8E2D3,var(--papel))}
+.vista-alohas figure{position:absolute;margin:0;overflow:hidden;border-radius:8px;background:#fff;border:1px solid var(--linea);box-shadow:var(--sombra-2);transition:transform 450ms var(--ease-out),box-shadow 300ms ease}
+.vista-alohas img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.al-portada{left:5%;top:18px;width:72%;padding-top:12px;transform:rotate(-1.5deg)}
+.al-portada::before{content:"";position:absolute;top:4px;left:7px;width:24px;height:4px;background:radial-gradient(circle,var(--linea) 2px,transparent 2.5px) 0 0/8px 4px repeat-x}
+.al-portada img{height:auto}
+.al-servicios{right:4%;top:12px;width:42%;aspect-ratio:480/192;transform:rotate(4deg)}
+.al-zona{right:9%;bottom:10px;width:36%;aspect-ratio:480/300;transform:rotate(-3deg)}
+@media (hover:hover) and (pointer:fine){
+  .trabajo-alohas:hover .al-portada{transform:translate(-6px,-2px) rotate(-2.5deg)}
+  .trabajo-alohas:hover .al-servicios{transform:translate(6px,-4px) rotate(6deg);box-shadow:var(--sombra-3)}
+  .trabajo-alohas:hover .al-zona{transform:translate(8px,4px) rotate(-5deg);box-shadow:var(--sombra-3)}
+}
 /* Vista: capturas reales apiladas (web de la coach) */
 .vista-alta{height:180px}
 .trabajo-coach .vista-alta{height:232px}
@@ -410,6 +428,15 @@ html:not(.js) .demo-pestanas{display:none}
 .trabajo-fila h3{margin:0}
 /* Vista: flujo de vídeos con partículas */
 .particula{fill:var(--rojo)}
+/* Vídeos: plataformas → análisis → destinos */
+.flujo .hilo{fill:none;stroke:#D9D1C2;stroke-width:1.3}
+.flujo .chip-o rect{fill:#FBF8F2;stroke:#CFC6B6}
+.flujo .chip-o circle{fill:var(--gris)}
+.flujo .chip-o text,.flujo .chip-d text{font-family:var(--sans);font-size:11px;font-weight:600;fill:var(--tinta);letter-spacing:-.01em}
+.flujo .caja{fill:#1C1A17}
+.flujo .chip-d rect{fill:#fff;stroke:#CFC6B6;stroke-width:1.2}
+.flujo .particula-f{fill:var(--rojo)}
+@media (prefers-reduced-motion:reduce){.flujo .particula-f{display:none}}
 @media (prefers-reduced-motion:no-preference){
   .particula{animation:viaja 2.4s linear infinite;animation-play-state:paused}
   .visto .particula{animation-play-state:running}

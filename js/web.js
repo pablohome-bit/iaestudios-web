@@ -169,6 +169,16 @@
     }
   })();
 
+  /* ---------- Trabajos: el flujo de vídeos solo se mueve cuando se ve ---------- */
+  document.querySelectorAll("svg.flujo").forEach(function (svg) {
+    if (!svg.pauseAnimations) return;
+    svg.pauseAnimations();
+    if (reducido || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) svg.unpauseAnimations(); else svg.pauseAnimations(); });
+    }, { threshold: 0.3 }).observe(svg);
+  });
+
   /* ---------- Trabajos: luz que sigue al puntero ---------- */
   if (punteroFino) {
     document.querySelectorAll(".trabajo").forEach(function (t) {
