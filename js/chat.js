@@ -252,20 +252,44 @@
     pintarChips();
   }
 
+  // En el móvil, el teclado tapa la parte de abajo de la pantalla. La ventana se coloca
+  // siempre en el hueco visible (visualViewport) para que el campo de texto quede a la vista.
+  var movil = window.matchMedia("(max-width: 520px)");
+  var tactil = window.matchMedia("(pointer: coarse)").matches;
+  var vv = window.visualViewport;
+  function encajar() {
+    if (panel.hidden || !vv || !movil.matches) {
+      panel.style.height = ""; panel.style.bottom = "";
+      return;
+    }
+    var margen = 12;
+    var debajo = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    panel.style.bottom = (debajo + margen) + "px";
+    panel.style.height = Math.min(vv.height - margen * 2, 560) + "px";
+    lista.scrollTop = lista.scrollHeight;
+  }
+  if (vv) {
+    vv.addEventListener("resize", encajar);
+    vv.addEventListener("scroll", encajar);
+  }
+  campo.addEventListener("focus", function () { setTimeout(encajar, 300); });
+
   function abrir() {
     if (!contadoAbrir) { contadoAbrir = true; evento("abrir"); }
     panel.hidden = false;
+    encajar();
     requestAnimationFrame(function () { panel.classList.add("abierto"); });
     lanzador.setAttribute("aria-expanded", "true");
     lanzador.classList.add("oculto");
-    campo.focus({ preventScroll: true });
+    // En pantallas táctiles no se abre el teclado solo: primero se lee la bienvenida.
+    if (!tactil) campo.focus({ preventScroll: true });
   }
   function cerrarPanel() {
     panel.classList.remove("abierto");
     lanzador.setAttribute("aria-expanded", "false");
     lanzador.classList.remove("oculto");
-    setTimeout(function () { if (!panel.classList.contains("abierto")) panel.hidden = true; }, 200);
-    lanzador.focus({ preventScroll: true });
+    setTimeout(function () { if (!panel.classList.contains("abierto")) { panel.hidden = true; encajar(); } }, 200);
+    if (!tactil) lanzador.focus({ preventScroll: true });
   }
 
   lanzador.addEventListener("click", abrir);
